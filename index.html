@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo Farmácia Dehon</title>
-<meta name="claude:search" content="Catálogo digital dos produtos de revenda da Farmácia Dehon em Belém, com as linhas Dehon Nutrition, Dehon Cosméticos e Dehon Home. A pessoa navega pelas linhas, busca um produto, abre os detalhes com benefícios e ativos e chama a farmácia no WhatsApp. Visual verde escuro com tipografia condensada, fotos dos produtos e animações. Também serve como vitrine ou lookbook de produtos.">
+<meta name="claude:search" content="Catálogo digital dos produtos de revenda da Farmácia Dehon em Belém, com preços. A pessoa escolhe uma categoria (Beleza, Desempenho Físico, Emagrecimento, Saúde, Mulher, Verão, Nutrition, Cosméticos, Home), busca um produto, abre a ficha e chama a farmácia no WhatsApp. Visual verde escuro com tipografia condensada, cores que mudam por categoria, fotos dos produtos e animações. Também serve como vitrine ou lookbook de produtos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Plano: um só mundo visual (verde Dehon), sem tema escuro alternativo. O título condensado repete a tipografia dos potes.
-   Cada linha tem sua cor: Nutrition = preto + laranja, Cosméticos = rosé + vinho, Home = areia + ouro. A ousadia fica no hero. */
+   A vitrine troca de cor conforme a categoria escolhida (data-cat em #catalogo). A ousadia fica no hero. */
 :root{color-scheme:light;
   --verde:#00472f; --mata:#04271b; --folha:#8fd6a4; --papel:#f2f5ef; --tinta:#0c1a14; --ouro:#d9b25f;
-  --laranja:#ff7a1f; --vinho:#8f2f45; --rose:#f6e3dc; --areia:#ece2cf; --noite:#0a0f0d;
+  --laranja:#ff7a1f; --vinho:#8f2f45; --noite:#0a0f0d;
   --display:"Big Shoulders Display","Arial Narrow","Helvetica Neue",Impact,sans-serif;
   --texto:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --gut:clamp(16px,4vw,48px); --max:1240px}
+  --gut:clamp(14px,4vw,48px); --max:1240px}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.55 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance}
@@ -36,56 +36,50 @@ button{font:inherit;color:inherit}
 @supports (animation-timeline:scroll()){.bar{animation:grow linear both;animation-timeline:scroll(root)}}
 @keyframes grow{to{transform:scaleX(1)}}
 .nav{position:sticky;top:0;z-index:50;background:var(--verde);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.nav .wrap{display:flex;align-items:center;gap:clamp(10px,2vw,28px);height:64px}
+.nav .wrap{display:flex;align-items:center;gap:clamp(10px,2vw,24px);height:64px}
+.nav .logo{flex:none}
 .nav .logo img{height:44px;width:auto}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
-.nav ul::-webkit-scrollbar{display:none}
-.nav li a{display:block;padding:8px 14px;border-radius:99px;text-decoration:none;font:700 17px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,.78);transition:background .25s,color .25s}
-.nav li a:hover{color:#fff;background:rgba(255,255,255,.1)}
-.nav li a.on{background:#fff;color:var(--verde)}
-.busca{position:relative;flex:0 1 240px;min-width:120px}
-.busca input{width:100%;height:38px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;padding:0 14px 0 36px;font:500 14px var(--texto)}
+.busca{position:relative;flex:1;max-width:420px;margin-left:auto;min-width:0}
+.busca input{width:100%;height:40px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;padding:0 14px 0 38px;font:500 16px var(--texto)}
 .busca input::placeholder{color:rgba(255,255,255,.6)}
-.busca svg{position:absolute;left:12px;top:11px;opacity:.7}
-@media (max-width:640px){.nav .wrap{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:6px}.nav .logo img{height:36px}.busca{flex:1}.nav ul{order:3;flex-basis:100%}html{scroll-padding-top:112px}}
+.busca svg{position:absolute;left:13px;top:12px;opacity:.7}
+.nav .zapmini{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;background:#25d366;color:#04271b;text-decoration:none;font:700 14px/1 var(--texto)}
+@media (max-width:640px){.nav .zapmini span{display:none}.nav .zapmini{width:40px;padding:0}}
 </style>
 <div class="bar" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Farmácia Dehon, início"><img src="img/logo.png" alt="Dehon Farmácia de Manipulação" width="164" height="118"></a>
-    <ul id="menu">
-      <li><a href="#nutrition">Nutrition</a></li>
-      <li><a href="#cosmeticos">Cosméticos</a></li>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#contato">Contato</a></li>
-    </ul>
     <label class="busca"><span hidden>Buscar produto</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="busca" type="search" placeholder="Buscar produto ou ativo" autocomplete="off" aria-label="Buscar produto ou ativo">
+      <input id="busca" type="search" placeholder="Produtos ou ativos" autocomplete="off" aria-label="Buscar produtos ou ativos">
     </label>
+    <a class="zapmini" href="https://wa.me/5591982505050?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Farm%C3%A1cia%20Dehon%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.500 8.500 0 0 1-12.600 7.400L3 20.500l1.600-5.200A8.500 8.500 0 1 1 21 11.500Z"/></svg><span>Pedir</span>
+    </a>
   </div>
 </header>
 
 <style>
 .hero{position:relative;background:radial-gradient(120% 90% at 85% 40%,#0b6a47 0%,var(--verde) 38%,var(--mata) 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;padding-block:clamp(36px,6vw,80px) clamp(28px,4vw,56px)}
-.eyebrow{font:700 14px/1 var(--texto);letter-spacing:.2em;text-transform:uppercase;color:var(--folha);margin:0 0 18px}
-.hero h1{font-weight:900;font-size:clamp(54px,9.4vw,138px);letter-spacing:-.01em}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:24px;padding-block:clamp(28px,6vw,80px) clamp(28px,4vw,56px)}
+.eyebrow{font:700 13px/1.2 var(--texto);letter-spacing:.2em;text-transform:uppercase;color:var(--folha);margin:0 0 16px}
+.hero h1{font-weight:900;font-size:clamp(50px,9.4vw,138px);letter-spacing:-.01em}
 .hero h1 span{display:block;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}
 .hero h1 em{font-style:normal}
 .hero h1 .v em{color:#f3b9b0}.hero h1 .s em{color:var(--laranja)}.hero h1 .r em{color:var(--ouro)}
 @keyframes sobe{from{opacity:0;transform:translateY(.45em) skewY(3deg)}to{opacity:1;transform:none}}
-.hero p.lead{max-width:44ch;font-size:clamp(16px,1.5vw,19px);color:rgba(255,255,255,.84);margin:22px 0 26px}
+.hero p.lead{max-width:44ch;font-size:clamp(16px,1.5vw,19px);color:rgba(255,255,255,.84);margin:20px 0 24px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:99px;text-decoration:none;font:700 15px/1 var(--texto);border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.zap{background:#25d366;color:#04271b}
 .btn.linha{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
 .btn.linha:hover{background:#fff;color:var(--verde)}
-.nums{display:flex;gap:clamp(18px,4vw,48px);margin:34px 0 0;padding:0;list-style:none}
+.nums{display:flex;gap:clamp(18px,4vw,48px);margin:30px 0 0;padding:0;list-style:none}
 .nums b{display:block;font:900 clamp(34px,4vw,52px)/1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
-.nums span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--folha)}
+.nums span{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--folha)}
 .palco{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
 .anel{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed rgba(217,178,95,.55);animation:gira 60s linear infinite}
 .anel.b{inset:20%;border-color:rgba(143,214,164,.4);animation-duration:42s;animation-direction:reverse}
@@ -98,11 +92,11 @@ button{font:inherit;color:inherit}
 .pote.p2{width:36%;left:0;top:36%;z-index:2;animation-delay:-2.3s;--r:-9deg}
 .pote.p3{width:36%;right:0;top:40%;z-index:2;animation-delay:-4.6s;--r:8deg}
 @keyframes flutua{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 2deg))}}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.palco{max-width:380px;order:-1}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.palco{max-width:300px;order:-1}}
 .fita{background:var(--ouro);color:var(--mata);overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.15)}
-.fita div{display:inline-flex;animation:corre 46s linear infinite}
-.fita span{font:700 22px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:13px 0}
-.fita span::after{content:"✦";margin-inline:22px;font-size:14px;opacity:.6}
+.fita div{display:inline-flex;animation:corre 60s linear infinite}
+.fita span{font:700 20px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:12px 0}
+.fita span::after{content:"✦";margin-inline:20px;font-size:13px;opacity:.6}
 @keyframes corre{to{transform:translateX(-50%)}}
 </style>
 <section class="hero" id="topo">
@@ -110,14 +104,14 @@ button{font:inherit;color:inherit}
     <div>
       <p class="eyebrow">Catálogo de produtos · Belém, PA</p>
       <h1><span class="v">Cuidado que <em>se vê,</em></span><span class="s"><em>se sente</em></span><span class="r">e <em>se respira.</em></span></h1>
-      <p class="lead">Todos os produtos prontos da Farmácia Dehon em um só lugar: cosméticos para o dia a dia, suplementos Dehon Nutrition e aromas para a casa.</p>
+      <p class="lead">Todos os produtos prontos da Farmácia Dehon em um só lugar, com preço: beleza, desempenho, saúde, suplementos e aromas para a casa.</p>
       <div class="cta">
-        <a class="btn zap" href="https://wa.me/5591996075050?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Farm%C3%A1cia%20Dehon%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-        <a class="btn linha" href="#nutrition">Ver os produtos</a>
+        <a class="btn zap" href="https://wa.me/5591982505050?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Farm%C3%A1cia%20Dehon%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+        <a class="btn linha" href="#catalogo">Ver os produtos</a>
       </div>
       <ul class="nums">
-        <li><b>19</b><span>produtos</span></li>
-        <li><b>3</b><span>linhas</span></li>
+        <li><b>48</b><span>produtos</span></li>
+        <li><b>9</b><span>categorias</span></li>
         <li><b>3</b><span>lançamentos em breve</span></li>
       </ul>
     </div>
@@ -129,99 +123,151 @@ button{font:inherit;color:inherit}
     </div>
   </div>
 </section>
-<div class="fita" aria-hidden="true"><div><span>Shot Matinal</span><span>Shot Noturno</span><span>EAA Prime</span><span>Ômega 3</span><span>Hyaluronic Complex</span><span>Vit Hair</span><span>Vittamove</span><span>Creme para as Mãos</span><span>Creme para os Pés</span><span>Gel Redutor</span><span>Nano Forty</span><span>Shampoo Jaborandi</span><span>Sabonete Líquido Golden</span><span>Sabonete Gel Esfoliante</span><span>Difusor de Aromas</span><span>Aromatizador Spray</span><span>Velas Aromáticas</span><span>Sachês Aromáticos</span><span>Essência Concentrada</span><span>Shot Matinal</span><span>Shot Noturno</span><span>EAA Prime</span><span>Ômega 3</span><span>Hyaluronic Complex</span><span>Vit Hair</span><span>Vittamove</span><span>Creme para as Mãos</span><span>Creme para os Pés</span><span>Gel Redutor</span><span>Nano Forty</span><span>Shampoo Jaborandi</span><span>Sabonete Líquido Golden</span><span>Sabonete Gel Esfoliante</span><span>Difusor de Aromas</span><span>Aromatizador Spray</span><span>Velas Aromáticas</span><span>Sachês Aromáticos</span><span>Essência Concentrada</span></div></div>
+<div class="fita" aria-hidden="true"><div><span>Booster Hidratante Ritual</span><span>Sérum para Olhos Ritual</span><span>Sabonete Calmante Lumina</span><span>Sérum para Olhos Lumina</span><span>Hair Glow</span><span>Minoxidil 5%</span><span>Cistub 200 mg</span><span>Creashot Pink Lemonade</span><span>Combo Moroshot + Creashot</span><span>Pré-Treino Natural</span><span>Combo das Besties</span><span>UltraFit</span><span>HepaDetox</span><span>LipoCare</span><span>Kit Verão Dehon</span><span>Shot Noturno</span><span>Ômega 3</span><span>Vit Hair</span><span>Creme para as Mãos</span><span>Gel Redutor</span><span>Shampoo Jaborandi</span><span>Sabonete Gel Esfoliante</span><span>Aromatizador Spray</span><span>Sachês Aromáticos</span><span>Booster Hidratante Ritual</span><span>Sérum para Olhos Ritual</span><span>Sabonete Calmante Lumina</span><span>Sérum para Olhos Lumina</span><span>Hair Glow</span><span>Minoxidil 5%</span><span>Cistub 200 mg</span><span>Creashot Pink Lemonade</span><span>Combo Moroshot + Creashot</span><span>Pré-Treino Natural</span><span>Combo das Besties</span><span>UltraFit</span><span>HepaDetox</span><span>LipoCare</span><span>Kit Verão Dehon</span><span>Shot Noturno</span><span>Ômega 3</span><span>Vit Hair</span><span>Creme para as Mãos</span><span>Gel Redutor</span><span>Shampoo Jaborandi</span><span>Sabonete Gel Esfoliante</span><span>Aromatizador Spray</span><span>Sachês Aromáticos</span></div></div>
 
 <style>
-.linha-sec{padding-block:clamp(48px,7vw,96px);position:relative}
-.cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px 32px;margin-bottom:clamp(24px,3vw,40px)}
+/* cores da vitrine por categoria */
+#catalogo{--bg:var(--papel);--fg:var(--tinta);--ac:#00724b;--cbg:#fff;--cfg:var(--tinta);--tint:#e3ebe0;--linha:rgba(12,26,20,.14);
+  background:var(--bg);color:var(--fg);transition:background-color .6s ease,color .6s ease;padding-bottom:clamp(40px,6vw,88px)}
+#catalogo[data-cat=beleza]{--bg:#f6e3dc;--fg:#2a1218;--ac:#8f2f45;--cbg:#fffaf7;--cfg:#2a1218;--tint:#f0d3c9;--linha:rgba(42,18,24,.16)}
+#catalogo[data-cat=desempenho]{--bg:#0a0f0d;--fg:#fff;--ac:#ff7a1f;--cbg:#161c19;--cfg:#fff;--tint:#232c27;--linha:rgba(255,255,255,.18)}
+#catalogo[data-cat=emagrecimento]{--bg:#e3f0dc;--fg:#14240f;--ac:#3a7a1c;--cbg:#f8fcf5;--cfg:#14240f;--tint:#d2e5c6;--linha:rgba(20,36,15,.16)}
+#catalogo[data-cat=saude]{--bg:#dfeef1;--fg:#0c222a;--ac:#17708a;--cbg:#f6fbfc;--cfg:#0c222a;--tint:#c9e2e8;--linha:rgba(12,34,42,.16)}
+#catalogo[data-cat=mulher]{--bg:#f7dfeb;--fg:#2b0f20;--ac:#ad2a70;--cbg:#fff8fb;--cfg:#2b0f20;--tint:#efc9dc;--linha:rgba(43,15,32,.16)}
+#catalogo[data-cat=verao]{--bg:#fde9c4;--fg:#2b1a05;--ac:#b35900;--cbg:#fffaf0;--cfg:#2b1a05;--tint:#f8d8a0;--linha:rgba(43,26,5,.16)}
+#catalogo[data-cat=nutrition]{--bg:#0a0f0d;--fg:#fff;--ac:#8fd6a4;--cbg:#161c19;--cfg:#fff;--tint:#232c27;--linha:rgba(255,255,255,.18)}
+#catalogo[data-cat=cosmeticos]{--bg:#f3e4d8;--fg:#2a170f;--ac:#9a4a2c;--cbg:#fffaf6;--cfg:#2a170f;--tint:#ead2c1;--linha:rgba(42,23,15,.16)}
+#catalogo[data-cat=home]{--bg:#ece2cf;--fg:#1d2219;--ac:#8a6417;--cbg:#fbf6ea;--cfg:#1d2219;--tint:#e0d2b6;--linha:rgba(29,34,25,.16)}
+.chipsbar{position:sticky;top:64px;z-index:40;background:var(--bg);transition:background-color .6s ease;border-bottom:1px solid var(--linha)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px var(--gut);max-width:var(--max);margin-inline:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--linha);background:transparent;color:var(--fg);cursor:pointer;font:700 17px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.chip i{font:700 11px/1 var(--texto);font-style:normal;letter-spacing:0;padding:4px 7px;border-radius:99px;background:var(--linha);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ac)}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.chip.on i{background:rgba(0,0,0,.18);color:inherit}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 32px;padding-block:clamp(26px,4vw,52px) clamp(18px,2.6vw,34px)}
 .cab .kick{font:700 13px/1 var(--texto);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px;color:var(--ac)}
-.cab h2{font-weight:900;font-size:clamp(56px,10vw,150px);letter-spacing:-.01em}
-.cab h2 small{font:500 .2em/1 var(--display);letter-spacing:.12em;display:block;margin-bottom:.35em;opacity:.7}
-.cab .lado{max-width:34ch;text-align:right;padding-bottom:10px}
-.cab .lado b{display:block;font:900 44px/1 var(--display);color:var(--ac);font-variant-numeric:tabular-nums}
-.cab .lado p{margin:6px 0 0;font-size:15px;opacity:.8}
-@media (max-width:700px){.cab{grid-template-columns:1fr}.cab .lado{text-align:left;padding:0}}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(12px,1.6vw,22px)}
-.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;border-radius:22px;overflow:hidden;background:var(--cbg);color:var(--cfg);position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.cab h2{font-weight:900;font-size:clamp(48px,10vw,140px);letter-spacing:-.01em;overflow-wrap:anywhere}
+.cab h2.troca{animation:sobe .55s cubic-bezier(.2,.8,.2,1) both}
+.cab .lado{max-width:34ch;text-align:right;padding-bottom:8px}
+.cab .lado b{display:block;font:900 40px/1 var(--display);color:var(--ac);font-variant-numeric:tabular-nums}
+.cab .lado p{margin:6px 0 0;font-size:15px;opacity:.82}
+@media (max-width:700px){.cab{grid-template-columns:1fr}.cab .lado{text-align:left;padding:0}.cab .lado b{font-size:28px}}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(10px,1.6vw,22px)}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;border-radius:20px;overflow:hidden;background:var(--cbg);color:var(--cfg);position:relative;min-width:0;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .6s,color .6s;box-shadow:0 1px 0 rgba(0,0,0,.05)}
 .card:hover{--ty:-6px;box-shadow:0 26px 40px -22px rgba(0,0,0,.45)}
 .card:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 .card[hidden]{display:none}
-.media{display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
+.media{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--tint);transition:background-color .6s}
 .media img{width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .media.photo img{object-fit:cover}
+.media.cut img{object-fit:contain;padding:12% 14%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.22))}
+.media.vaz{color:var(--ac)}
 .media.jar{background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--glow) 55%,transparent) 0%,transparent 62%),#111714}
 .media.jar img{object-fit:contain;padding:9% 6% 4%;filter:drop-shadow(0 18px 16px rgba(0,0,0,.55))}
 .card:hover .media img{transform:scale(1.07)}
-.card:hover .media.jar img{transform:scale(1.07) rotate(-3deg)}
-.body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
-.tag{font:700 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
-.name{font:700 30px/.95 var(--display);text-transform:uppercase;letter-spacing:.01em}
-.tl{font-size:14.5px;line-height:1.4;opacity:.82}
-.more{margin-top:auto;padding-top:10px;font:700 13px/1 var(--texto);letter-spacing:.04em;color:var(--ac)}
-.more i{display:inline-block;font-style:normal;transition:transform .3s}
-.card:hover .more i{transform:translateX(6px)}
+.card:hover .media.jar img,.card:hover .media.cut img{transform:scale(1.07) rotate(-3deg)}
+.body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
+.tag{font:700 11px/1.2 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.name{font:700 28px/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.tl{font-size:14px;line-height:1.35;opacity:.8}
+.preco{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.preco b{font:900 30px/1 var(--display);color:var(--ac);font-variant-numeric:tabular-nums}
+.preco s{font-size:14px;opacity:.6}
+.preco em{font:700 13px/1.2 var(--texto);font-style:normal;color:var(--ac)}
+.oferta{position:absolute;top:12px;left:12px;z-index:2;font:700 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:99px;background:var(--laranja);color:#1c0d00}
+@media (max-width:560px){.grade{grid-template-columns:1fr 1fr}.name{font-size:22px}.body{padding:11px 12px 13px}.preco b{font-size:25px}.tl{font-size:13px}.card{border-radius:16px}.oferta{top:8px;left:8px}}
 @supports (animation-timeline:view()){
-  .card,.cab{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-  @keyframes entra{from{opacity:0;translate:0 50px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+  .card{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes entra{from{opacity:0;translate:0 40px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 }
-#nutrition{background:var(--noite);color:#fff;--ac:var(--laranja);--cbg:#151b18;--cfg:#fff}
-#nutrition::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 10% 0%,rgba(255,122,31,.16),transparent 70%);pointer-events:none}
-#nutrition .wrap{position:relative}
-#cosmeticos{background:var(--rose);--ac:var(--vinho);--cbg:#fffaf7;--cfg:#2a1218;color:#2a1218}
-#home{background:var(--areia);--ac:#8a6417;--cbg:#fbf6ea;--cfg:#1d2219;color:#1d2219}
-.vazio{display:none;padding:60px 0;text-align:center}
-.vazio h3{font-size:44px;font-weight:900}
-body.sem .vazio{display:block}
-.linha-sec[hidden]{display:none}
-</style>
-<main>
-<section class="linha-sec" id="nutrition">
-  <div class="wrap">
-    <div class="cab">
-      <div><p class="kick">Para sentir</p><h2><small>Dehon</small>Nutrition</h2></div>
-      <div class="lado"><b>07 produtos</b><p>Suplementos em pó e em cápsulas para energia, sono, treino, pele, cabelos e articulações.</p></div>
-    </div>
-    <div class="grade">
-<button class="card" type="button" data-id="44" data-kw="shot matinal comece o dia ativando o melhor de você. pó · sabor laranja vitamina c 500 mg l-glutamina 3.000 mg coenzima q10 curcumina trans-resveratrol zinco selênio vitaminas a, d e e cromo l-cisteína lisina"><span class="media jar" style="--glow:#ff7a1f"><img src="img/44.webp" alt="Shot Matinal, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">Pó · sabor laranja</span><span class="name">Shot Matinal</span><span class="tl">Comece o dia ativando o melhor de você.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="65" data-kw="shot noturno fórmula completa para o cuidado com o sono e o bem-estar. pó · sabor maracujá · 350 g magnésio bisglicinato inositol l-triptofano melatonina glicina taurina vitamina b6 vitamina b12"><span class="media jar" style="--glow:#7d6ff2"><img src="img/65.webp" alt="Shot Noturno, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">Pó · sabor maracujá · 350 g</span><span class="name">Shot Noturno</span><span class="tl">Fórmula completa para o cuidado com o sono e o bem-estar.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="49" data-kw="eaa prime mais performance hoje. melhores resultados com constância. pó · sabor laranja · 300 g 8 aminoácidos essenciais"><span class="media jar" style="--glow:#ff8f2e"><img src="img/49.webp" alt="EAA Prime, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">Pó · sabor laranja · 300 g</span><span class="name">EAA Prime</span><span class="tl">Mais performance hoje. Melhores resultados com constância.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="45" data-kw="ômega 3 alta concentração de epa e dha. 60 cápsulas epa 580 mg dha 380 mg"><span class="media jar" style="--glow:#2fa56a"><img src="img/45.webp" alt="Ômega 3, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">60 cápsulas</span><span class="name">Ômega 3</span><span class="tl">Alta concentração de EPA e DHA.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="46" data-kw="hyaluronic complex beleza que começa de dentro para fora. 60 cápsulas · 500 mg ácido hialurônico coenzima q10 biotina colágeno hidrolisado"><span class="media jar" style="--glow:#3fb9dc"><img src="img/46.webp" alt="Hyaluronic Complex, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">60 cápsulas · 500 mg</span><span class="name">Hyaluronic Complex</span><span class="tl">Beleza que começa de dentro para fora.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="47" data-kw="vit hair força, crescimento e vitalidade para seus cabelos. 60 cápsulas biotina zinco vitamina e ferro cobre complexo b vitamina b6"><span class="media jar" style="--glow:#ea8fab"><img src="img/47.webp" alt="Vit Hair, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">60 cápsulas</span><span class="name">Vit Hair</span><span class="tl">Força, crescimento e vitalidade para seus cabelos.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="48" data-kw="vittamove mova-se com mais conforto. viva com mais liberdade. 60 cápsulas · 500 mg vitamina d vitamina k colágeno tipo ii"><span class="media jar" style="--glow:#ecc440"><img src="img/48.webp" alt="Vittamove, embalagem" loading="lazy" width="900" height="1100"></span><span class="body"><span class="tag">60 cápsulas · 500 mg</span><span class="name">Vittamove</span><span class="tl">Mova-se com mais conforto. Viva com mais liberdade.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-    </div>
-  </div>
-</section>
-
-<section class="linha-sec" id="cosmeticos">
-  <div class="wrap">
-    <div class="cab">
-      <div><p class="kick">Para ver</p><h2><small>Dehon</small>Cosméticos</h2></div>
-      <div class="lado"><b>07 produtos</b><p>Cuidado diário para mãos, pés, corpo, unhas e cabelos.</p></div>
-    </div>
-    <div class="grade">
-<button class="card" type="button" data-id="50" data-kw="creme para as mãos melhora visivelmente a textura das mãos. 60 g manteiga de karité semente de uva óleo de girassol extrato de aveia silicone"><span class="media photo"><img src="img/50.webp" alt="Creme para as Mãos" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">60 g</span><span class="name">Creme para as Mãos</span><span class="tl">Melhora visivelmente a textura das mãos.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="51" data-kw="creme para os pés melhora visivelmente a textura da pele. 60 g ureia vitamina e ácido salicílico"><span class="media photo"><img src="img/51.webp" alt="Creme para os Pés" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">60 g</span><span class="name">Creme para os Pés</span><span class="tl">Melhora visivelmente a textura da pele.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="52" data-kw="gel redutor deixa a pele mais firme e hidratada. corporal arnica montana hedera helix centella asiatica algas"><span class="media photo"><img src="img/52.webp" alt="Gel Redutor" loading="lazy" style="object-position:45% 45%"></span><span class="body"><span class="tag">Corporal</span><span class="name">Gel Redutor</span><span class="tl">Deixa a pele mais firme e hidratada.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="53" data-kw="nano forty fortalecedor de unhas. 10 ml vitamina a vitamina e queratina hidrolisada arginina óleo de melaleuca"><span class="media photo"><img src="img/53.webp" alt="Nano Forty" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">10 ml</span><span class="name">Nano Forty</span><span class="tl">Fortalecedor de unhas.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="54" data-kw="shampoo jaborandi jaborandi e alecrim. 250 ml jaborandi alecrim"><span class="media photo"><img src="img/54.webp" alt="Shampoo Jaborandi" loading="lazy" style="object-position:50% 45%"></span><span class="body"><span class="tag">250 ml</span><span class="name">Shampoo Jaborandi</span><span class="tl">Jaborandi e alecrim.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="55" data-kw="sabonete líquido golden limpeza e suavidade. 400 ml"><span class="media photo"><img src="img/55.webp" alt="Sabonete Líquido Golden" loading="lazy" style="object-position:50% 55%"></span><span class="body"><span class="tag">400 ml</span><span class="name">Sabonete Líquido Golden</span><span class="tl">Limpeza e suavidade.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="56" data-kw="sabonete gel esfoliante edição golden. 160 g"><span class="media photo"><img src="img/56.webp" alt="Sabonete Gel Esfoliante" loading="lazy" style="object-position:50% 80%"></span><span class="body"><span class="tag">160 g</span><span class="name">Sabonete Gel Esfoliante</span><span class="tl">Edição Golden.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-    </div>
-<style>
+.vazio{display:none;padding:50px 0;text-align:center}
+.vazio h3{font-size:40px;font-weight:900}
+#catalogo.sem .vazio{display:block}
 .breve{margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-radius:28px;overflow:hidden;background:var(--vinho);color:#fff}
 .breve figure{margin:0;position:relative;min-height:280px}
 .breve figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 30%}
-.breve .txt{padding:clamp(24px,4vw,48px)}
+.breve .txt{padding:clamp(22px,4vw,48px)}
 .selo{display:inline-block;font:700 12px/1 var(--texto);letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border-radius:99px;color:var(--vinho);background:linear-gradient(100deg,#fff 30%,#f6d9a8 50%,#fff 70%);background-size:220% 100%;animation:reluz 3.2s linear infinite}
 @keyframes reluz{from{background-position:120% 0}to{background-position:-100% 0}}
-.breve h3{font-size:clamp(40px,5vw,68px);font-weight:900;margin:16px 0 18px}
-.breve ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.breve h3{font-size:clamp(38px,5vw,68px);font-weight:900;margin:16px 0 18px}
+.breve ul{list-style:none;margin:0;padding:0}
 .breve li{padding:14px 0;border-top:1px solid rgba(255,255,255,.22)}
 .breve li b{display:block;font:700 26px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .breve li span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.8)}
-@media (max-width:760px){.breve{grid-template-columns:1fr}.breve figure{min-height:240px}}
+@media (max-width:760px){.breve{grid-template-columns:1fr}.breve figure{min-height:220px}}
 </style>
+<main id="catalogo" data-cat="todos">
+  <div class="chipsbar"><div class="chips" id="chips" role="group" aria-label="Categorias">
+<button class="chip on" type="button" data-cat="todos" aria-pressed="true">Todos<i>48</i></button>
+<button class="chip" type="button" data-cat="beleza" aria-pressed="false">Beleza<i>12</i></button>
+<button class="chip" type="button" data-cat="desempenho" aria-pressed="false">Desempenho Físico<i>9</i></button>
+<button class="chip" type="button" data-cat="emagrecimento" aria-pressed="false">Emagrecimento<i>2</i></button>
+<button class="chip" type="button" data-cat="saude" aria-pressed="false">Saúde<i>4</i></button>
+<button class="chip" type="button" data-cat="mulher" aria-pressed="false">Mulher<i>2</i></button>
+<button class="chip" type="button" data-cat="verao" aria-pressed="false">Verão<i>1</i></button>
+<button class="chip" type="button" data-cat="nutrition" aria-pressed="false">Nutrition<i>7</i></button>
+<button class="chip" type="button" data-cat="cosmeticos" aria-pressed="false">Cosméticos<i>7</i></button>
+<button class="chip" type="button" data-cat="home" aria-pressed="false">Home<i>5</i></button>
+  </div></div>
+  <div class="wrap">
+    <div class="cab">
+      <div><p class="kick">Catálogo Dehon</p><h2 id="c-nome">Todos</h2></div>
+      <div class="lado"><b id="c-qtd">48 produtos</b><p id="c-desc">Tudo o que a Dehon tem pronto para você.</p></div>
+    </div>
+    <div class="grade" id="grade">
+<button class="card" type="button" data-id="s-booster" data-cats="beleza" data-kw="booster hidratante ritual fps 30 para uso diurno  frescor, maciez e vitalidade imediata. a pele desperta com toque aveludado e luminoso, ideal para começar o dia com energia e proteção. beleza"><span class="media cut"><img src="img/booster.webp" alt="Booster Hidratante Ritual" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Booster Hidratante Ritual</span><span class="tl">FPS 30 para uso diurno</span><span class="preco"><b>R$ 79,00</b></span></span></button>
+<button class="card" type="button" data-id="s-clareador" data-cats="beleza" data-kw="creme clareador ritual para uso noturno  conforto e restauração. durante o sono, a pele se renova, despertando mais luminosa, uniforme e com aparência descansada. beleza"><span class="media cut"><img src="img/clareador.webp" alt="Creme Clareador Ritual" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Creme Clareador Ritual</span><span class="tl">Para uso noturno</span><span class="preco"><b>R$ 109,00</b></span></span></button>
+<button class="card" type="button" data-id="s-olhosritual" data-cats="beleza" data-kw="sérum para olhos ritual   olhar rejuvenescido, com frescor e suavidade. reduz sinais de cansaço e traz um toque de luminosidade natural. beleza"><span class="media cut"><img src="img/olhosritual.webp" alt="Sérum para Olhos Ritual" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Sérum para Olhos Ritual</span><span class="preco"><b>R$ 69,00</b></span></span></button>
+<button class="card" type="button" data-id="s-kitritual" data-cats="beleza" data-kw="kit linha ritual   rejuvenescimento global em 3 passos (booster, clareador, sérum olhos). cuidado refinado com tecnologia avançada para pele madura: hidratação profunda, luminosidade e combate ao estresse diário. beleza"><span class="media photo"><img src="img/kitritual.webp" alt="Kit Linha Ritual" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">Beleza</span><span class="name">Kit Linha Ritual</span><span class="preco"><b>R$ 249,00</b></span></span></button>
+<button class="card" type="button" data-id="s-sabonetelumina" data-cats="beleza" data-kw="sabonete calmante lumina   limpeza delicada e refrescante, sem repuxar. a pele fica macia, purificada e com brilho saudável. beleza"><span class="media cut"><img src="img/sabonetelumina.webp" alt="Sabonete Calmante Lumina" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Sabonete Calmante Lumina</span><span class="preco"><b>R$ 59,00</b></span></span></button>
+<button class="card" type="button" data-id="s-lifting" data-cats="beleza" data-kw="creme lifting lumina fps 30 · resultado imediato  pele instantaneamente mais firme, com toque aveludado e aparência rejuvenescida. beleza"><span class="media cut"><img src="img/lifting.webp" alt="Creme Lifting Lumina" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Creme Lifting Lumina</span><span class="tl">FPS 30 · resultado imediato</span><span class="preco"><b>R$ 199,00</b></span></span></button>
+<button class="card" type="button" data-id="s-olhoslumina" data-cats="beleza" data-kw="sérum para olhos lumina   olhar revitalizado e descansado, com toque sedoso e luminosidade natural. beleza"><span class="media cut"><img src="img/olhoslumina.webp" alt="Sérum para Olhos Lumina" loading="lazy"></span><span class="body"><span class="tag">Beleza</span><span class="name">Sérum para Olhos Lumina</span><span class="preco"><b>R$ 149,00</b></span></span></button>
+<button class="card" type="button" data-id="s-kitlumina" data-cats="beleza" data-kw="kit linha lumina   brilho, viço e lifting imediato em 3 passos (sabonete, creme lifting imediato, sérum para olhos). fórmula com btx-c, pdrn e bakuchiol para firmeza instantânea e luminosidade total. beleza"><span class="media photo"><img src="img/kitlumina.webp" alt="Kit Linha Lumina" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">Beleza</span><span class="name">Kit Linha Lumina</span><span class="preco"><b>R$ 399,00</b></span></span></button>
+<button class="card" type="button" data-id="s-hairglow" data-cats="beleza" data-kw="hair glow  60 cápsulas beleza que vem de dentro: força, brilho e vitalidade para cabelos, pele e unhas, com ação antioxidante e antienvelhecimento. beleza"><span class="media cut"><img src="img/hairglow.webp" alt="Hair Glow" loading="lazy"></span><span class="body"><span class="tag">Beleza · 60 cápsulas</span><span class="name">Hair Glow</span><span class="preco"><b>R$ 99,00</b></span></span></button>
+<button class="card" type="button" data-id="s-lipgloss" data-cats="beleza mulher" data-kw="lip gloss com ácido hialurônico 5 ml o lip gloss com ácido hialurônico é o mais escolhido para quem deseja lábios hidratados, volumosos e brilhantes. beleza mulher"><span class="oferta">Oferta</span><span class="media cut"><img src="img/lipgloss.webp" alt="Lip Gloss" loading="lazy"></span><span class="body"><span class="tag">Beleza · 5 mL</span><span class="name">Lip Gloss</span><span class="tl">Com ácido hialurônico</span><span class="preco"><s>R$ 80,00</s><b>R$ 50,00</b></span></span></button>
+<button class="card" type="button" data-id="s-minoxidil" data-cats="beleza" data-kw="minoxidil 5% revitalizante capilar 30 ml solução para revitalizar o cabelo e promover o crescimento capilar, com fórmula enriquecida com ativos exclusivos. beleza"><span class="oferta">Oferta</span><span class="media cut"><img src="img/minoxidil.webp" alt="Minoxidil 5%" loading="lazy"></span><span class="body"><span class="tag">Beleza · 30 mL</span><span class="name">Minoxidil 5%</span><span class="tl">Revitalizante capilar</span><span class="preco"><s>R$ 150,00</s><b>R$ 70,00</b></span></span></button>
+<button class="card" type="button" data-id="s-verisol" data-cats="beleza" data-kw="verisol 2,5 g sachê 30 sachês combinação que contribui para a produção de colágeno e elastina, ajuda na prevenção do envelhecimento precoce e auxilia no aumento da hidratação da pele. beleza"><span class="media photo"><img src="img/verisol.webp" alt="Verisol 2,5 g" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Beleza · 30 sachês</span><span class="name">Verisol 2,5 g</span><span class="tl">Sachê</span><span class="preco"><b>R$ 180,00</b></span></span></button>
+<button class="card" type="button" data-id="s-cistub" data-cats="desempenho" data-kw="cistub 200 mg  60 doses cistub® é um fitoativo da cistanche tubulosa, o “ginseng do deserto”, padronizado em cistanosides. apoia energia, vigor e libido de forma natural. desempenho físico"><span class="media cut"><img src="img/cistub.webp" alt="Cistub 200 mg" loading="lazy"></span><span class="body"><span class="tag">Desempenho Físico · 60 doses</span><span class="name">Cistub 200 mg</span><span class="preco"><b>R$ 229,00</b></span></span></button>
+<button class="card" type="button" data-id="s-peptistrong" data-cats="desempenho" data-kw="peptistrong 2,4 g  30 sachês peptídeo vegetal de alta performance que ajuda a proteger e recuperar a massa muscular, melhora força e mobilidade e acelera a recuperação após esforço ou imobilização. desempenho físico"><span class="media cut"><img src="img/peptistrong.webp" alt="Peptistrong 2,4 g" loading="lazy"></span><span class="body"><span class="tag">Desempenho Físico · 30 sachês</span><span class="name">Peptistrong 2,4 g</span><span class="preco"><b>R$ 330,00</b></span></span></button>
+<button class="card" type="button" data-id="s-creashot" data-cats="desempenho" data-kw="creashot pink lemonade  shot de 10 ml uma nova forma de tomar sua creatina. 100% monohidratada e prática, ideal para otimizar a performance com absorção rápida e eficaz. desempenho físico"><span class="media photo"><img src="img/creashot.webp" alt="Creashot Pink Lemonade" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Desempenho Físico · Shot de 10 mL</span><span class="name">Creashot Pink Lemonade</span><span class="preco"><b>R$ 199,00</b></span></span></button>
+<button class="card" type="button" data-id="s-moroshot" data-cats="desempenho" data-kw="moroshot shot com morosil e associados shot de 10 ml energia extra para seu dia a dia, cuidado com o corpo, saúde da pele e melhora na performance muscular. desempenho físico"><span class="media photo"><img src="img/moroshot.webp" alt="Moroshot" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Desempenho Físico · Shot de 10 mL</span><span class="name">Moroshot</span><span class="tl">Shot com Morosil e associados</span><span class="preco"><b>R$ 179,00</b></span></span></button>
+<button class="card" type="button" data-id="s-combomoro" data-cats="desempenho" data-kw="combo moroshot + creashot   moroshot e creashot juntos em um só combo. desempenho físico"><span class="media photo"><img src="img/combomoro.webp" alt="Combo Moroshot + Creashot" loading="lazy" style="object-position:50% 30%"></span><span class="body"><span class="tag">Desempenho Físico</span><span class="name">Combo Moroshot + Creashot</span><span class="preco"><b>R$ 339,00</b></span></span></button>
+<button class="card" type="button" data-id="s-gummytina" data-cats="desempenho" data-kw="gummytina creatina em goma · 3 g por porção  elevando treinos com sabor e energia, impulsionando desempenho físico e metas fitness. desempenho físico"><span class="media photo"><img src="img/gummytina.webp" alt="Gummytina" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Desempenho Físico</span><span class="name">Gummytina</span><span class="tl">Creatina em goma · 3 g por porção</span><span class="preco"><b>R$ 161,00</b></span></span></button>
+<button class="card" type="button" data-id="s-pretreino" data-cats="desempenho" data-kw="pré-treino natural beterraba + associados 30 unidades cinco nutracêuticos que potencializam os treinos: mais resistência muscular, energia física e concentração durante o exercício. desempenho físico"><span class="oferta">Oferta</span><span class="media cut"><img src="img/pretreino.webp" alt="Pré-Treino Natural" loading="lazy"></span><span class="body"><span class="tag">Desempenho Físico · 30 unidades</span><span class="name">Pré-Treino Natural</span><span class="tl">Beterraba + associados</span><span class="preco"><s>R$ 159,00</s><b>R$ 129,00</b></span></span></button>
+<button class="card" type="button" data-id="s-kitgummy" data-cats="desempenho" data-kw="kit gummytina + pré-treino potencializador de treino 60 unidades a creatina em goma e o shot pré-treino juntos para melhorar a rotina e os resultados dos seus treinos. desempenho físico"><span class="media cut"><img src="img/kitgummy.webp" alt="Kit Gummytina + Pré-Treino" loading="lazy"></span><span class="body"><span class="tag">Desempenho Físico · 60 unidades</span><span class="name">Kit Gummytina + Pré-Treino</span><span class="tl">Potencializador de treino</span><span class="preco"><b>R$ 260,00</b></span></span></button>
+<button class="card" type="button" data-id="s-besties" data-cats="desempenho" data-kw="combo das besties   combo completo com drenagem, energia, força muscular e cuidado da pele. drenow 5, cistub, peptistrong e moroshot juntos para mais leveza, vitalidade e performance no dia a dia. desempenho físico"><span class="media photo"><img src="img/besties.webp" alt="Combo das Besties" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Desempenho Físico</span><span class="name">Combo das Besties</span><span class="preco"><b>R$ 814,90</b></span></span></button>
+<button class="card" type="button" data-id="s-drenow" data-cats="emagrecimento" data-kw="drenow 5  60 cápsulas diurético natural formulado com apenas 5 ingredientes essenciais que atuam juntos para reduzir a retenção de líquidos, aliviar o inchaço e trazer maior sensação de leveza ao corpo. emagrecimento"><span class="media cut"><img src="img/drenow.webp" alt="Drenow 5" loading="lazy"></span><span class="body"><span class="tag">Emagrecimento · 60 cápsulas</span><span class="name">Drenow 5</span><span class="preco"><b>R$ 339,00</b></span></span></button>
+<button class="card" type="button" data-id="s-ultrafit" data-cats="emagrecimento" data-kw="ultrafit  60 cápsulas metabolismo acelerado, saciedade prolongada e energia diária para um emagrecimento mais leve, natural e eficaz. emagrecimento"><span class="media cut"><img src="img/ultrafit.webp" alt="UltraFit" loading="lazy"></span><span class="body"><span class="tag">Emagrecimento · 60 cápsulas</span><span class="name">UltraFit</span><span class="preco"><b>R$ 129,00</b></span></span></button>
+<button class="card" type="button" data-id="s-boanoitez" data-cats="saude" data-kw="boa noitez  60 cápsulas disse “boa noite”… e pronto, já deu aquele zzz. relaxamento natural, sono profundo e equilíbrio do ciclo biológico para despertar leve e focado. saúde"><span class="media cut vaz"><svg viewBox="0 0 120 120" width="46%" aria-hidden="true"><g transform="rotate(-35 60 60)"><rect x="18" y="40" width="84" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60 40v40" stroke="currentColor" stroke-width="5"/><rect x="18" y="40" width="42" height="40" rx="20" fill="currentColor" opacity=".25"/></g></svg></span><span class="body"><span class="tag">Saúde · 60 cápsulas</span><span class="name">Boa NoiteZ</span><span class="preco"><b>R$ 69,00</b></span></span></button>
+<button class="card" type="button" data-id="s-hepadetox" data-cats="saude" data-kw="hepadetox  60 cápsulas desintoxicação profunda e suporte digestivo diário, com ação antioxidante que renova o metabolismo e fortalece a imunidade. saúde"><span class="media cut vaz"><svg viewBox="0 0 120 120" width="46%" aria-hidden="true"><g transform="rotate(-35 60 60)"><rect x="18" y="40" width="84" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60 40v40" stroke="currentColor" stroke-width="5"/><rect x="18" y="40" width="42" height="40" rx="20" fill="currentColor" opacity=".25"/></g></svg></span><span class="body"><span class="tag">Saúde · 60 cápsulas</span><span class="name">HepaDetox</span><span class="preco"><b>R$ 79,00</b></span></span></button>
+<button class="card" type="button" data-id="s-lipeshot" data-cats="saude" data-kw="lipeshot  shot de 10 ml reduz inflamação, inchaço e melhora a circulação. um shot diário que ajuda no fluxo linfático e no aspecto da pele, com praticidade e alta eficácia. saúde"><span class="media photo"><img src="img/lipeshot.webp" alt="Lipeshot" loading="lazy" style="object-position:50% 25%"></span><span class="body"><span class="tag">Saúde · Shot de 10 mL</span><span class="name">Lipeshot</span><span class="preco"><b>R$ 179,00</b></span></span></button>
+<button class="card" type="button" data-id="s-lipocare" data-cats="saude" data-kw="lipocare  60 cápsulas alívio diário para o lipedema: menos inflamação, menos dor e maior conforto, com suporte antioxidante e proteção do tecido adiposo. saúde"><span class="media cut"><img src="img/lipocare.webp" alt="LipoCare" loading="lazy"></span><span class="body"><span class="tag">Saúde · 60 cápsulas</span><span class="name">LipoCare</span><span class="preco"><b>R$ 129,00</b></span></span></button>
+<button class="card" type="button" data-id="s-power" data-cats="mulher" data-kw="power proteico  30 unidades sachê proteico com peptistrong, clonapure e whey sabor cappuccino. praticidade e suporte muscular para a rotina diária. mulher"><span class="media cut"><img src="img/power.webp" alt="Power Proteico" loading="lazy"></span><span class="body"><span class="tag">Mulher · 30 unidades</span><span class="name">Power Proteico</span><span class="preco"><b>R$ 599,00</b></span></span></button>
+<button class="card" type="button" data-id="s-kitverao" data-cats="verao" data-kw="kit verão dehon acelerador de bronzeado  acelerador de bronzeado, fotoprotetor oral e fotoprotetor facial vegano. bronzeado radiante e proteção completa para dias ensolarados. verão"><span class="oferta">Oferta</span><span class="media photo"><img src="img/kitverao.webp" alt="Kit Verão Dehon" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Verão</span><span class="name">Kit Verão Dehon</span><span class="tl">Acelerador de bronzeado</span><span class="preco"><s>R$ 169,00</s><b>R$ 149,00</b></span></span></button>
+<button class="card" type="button" data-id="d44" data-cats="nutrition" data-kw="shot matinal comece o dia ativando o melhor de você. pó · sabor laranja blend concentrado para começar a manhã com mais defesa, vitalidade e equilíbrio. reúne nutrientes ligados à imunidade, à energia e à proteção antioxidante. vitamina c 500 mg l-glutamina 3.000 mg coenzima q10 curcumina trans-resveratrol zinco selênio vitaminas a, d e e cromo l-cisteína lisina nutrition"><span class="media jar" style="--glow:#ff7a1f"><img src="img/44.webp" alt="Shot Matinal" loading="lazy"></span><span class="body"><span class="tag">Nutrition · Pó · sabor laranja</span><span class="name">Shot Matinal</span><span class="tl">Comece o dia ativando o melhor de você.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d65" data-cats="nutrition" data-kw="shot noturno fórmula completa para o cuidado com o sono e o bem-estar. pó · sabor maracujá · 350 g suplemento noturno da linha sleep care: oito ativos em uma só fórmula para transformar o momento antes de dormir em um ritual de autocuidado. magnésio bisglicinato inositol l-triptofano melatonina glicina taurina vitamina b6 vitamina b12 nutrition"><span class="media jar" style="--glow:#7d6ff2"><img src="img/65.webp" alt="Shot Noturno" loading="lazy"></span><span class="body"><span class="tag">Nutrition · Pó · sabor maracujá · 350 g</span><span class="name">Shot Noturno</span><span class="tl">Fórmula completa para o cuidado com o sono e o bem-estar.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d49" data-cats="nutrition" data-kw="eaa prime mais performance hoje. melhores resultados com constância. pó · sabor laranja · 300 g aminoácidos essenciais na forma livre, prontos para absorção, para apoiar a síntese proteica e a recuperação muscular de quem treina com regularidade. 8 aminoácidos essenciais nutrition"><span class="media jar" style="--glow:#ff8f2e"><img src="img/49.webp" alt="EAA Prime" loading="lazy"></span><span class="body"><span class="tag">Nutrition · Pó · sabor laranja · 300 g</span><span class="name">EAA Prime</span><span class="tl">Mais performance hoje. Melhores resultados com constância.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d45" data-cats="nutrition" data-kw="ômega 3 alta concentração de epa e dha. 60 cápsulas óleo de peixe de alta pureza, livre de metais pesados, com alta concentração de epa e dha: menos cápsulas ao dia para cuidar de corpo e mente. epa 580 mg dha 380 mg nutrition"><span class="media jar" style="--glow:#2fa56a"><img src="img/45.webp" alt="Ômega 3" loading="lazy"></span><span class="body"><span class="tag">Nutrition · 60 cápsulas</span><span class="name">Ômega 3</span><span class="tl">Alta concentração de EPA e DHA.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d46" data-cats="nutrition" data-kw="hyaluronic complex beleza que começa de dentro para fora. 60 cápsulas · 500 mg combinação de ativos para hidratação, firmeza e vitalidade da pele, com cuidado extra para os cabelos. ácido hialurônico coenzima q10 biotina colágeno hidrolisado nutrition"><span class="media jar" style="--glow:#3fb9dc"><img src="img/46.webp" alt="Hyaluronic Complex" loading="lazy"></span><span class="body"><span class="tag">Nutrition · 60 cápsulas · 500 mg</span><span class="name">Hyaluronic Complex</span><span class="tl">Beleza que começa de dentro para fora.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d47" data-cats="nutrition" data-kw="vit hair força, crescimento e vitalidade para seus cabelos. 60 cápsulas suplemento de vitaminas e minerais que fortalece os fios de dentro para fora. cabelo, pele e unha em uma só fórmula. biotina zinco vitamina e ferro cobre complexo b vitamina b6 nutrition"><span class="media jar" style="--glow:#ea8fab"><img src="img/47.webp" alt="Vit Hair" loading="lazy"></span><span class="body"><span class="tag">Nutrition · 60 cápsulas</span><span class="name">Vit Hair</span><span class="tl">Força, crescimento e vitalidade para seus cabelos.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d48" data-cats="nutrition" data-kw="vittamove mova-se com mais conforto. viva com mais liberdade. 60 cápsulas · 500 mg nutrientes para articulações, músculos e ossos, para quem quer se manter ativo com mais conforto e mobilidade. vitamina d vitamina k colágeno tipo ii nutrition"><span class="media jar" style="--glow:#ecc440"><img src="img/48.webp" alt="Vittamove" loading="lazy"></span><span class="body"><span class="tag">Nutrition · 60 cápsulas · 500 mg</span><span class="name">Vittamove</span><span class="tl">Mova-se com mais conforto. Viva com mais liberdade.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d50" data-cats="cosmeticos" data-kw="creme para as mãos melhora visivelmente a textura das mãos. 60 g hidrata, aumenta a elasticidade da pele e deixa uma camada protetora invisível. manteiga de karité semente de uva óleo de girassol extrato de aveia silicone cosméticos"><span class="media photo"><img src="img/50.webp" alt="Creme para as Mãos" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">Cosméticos · 60 g</span><span class="name">Creme para as Mãos</span><span class="tl">Melhora visivelmente a textura das mãos.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d51" data-cats="cosmeticos" data-kw="creme para os pés melhora visivelmente a textura da pele. 60 g hidrata as camadas mais profundas da pele e favorece a regeneração celular. ureia vitamina e ácido salicílico cosméticos"><span class="media photo"><img src="img/51.webp" alt="Creme para os Pés" loading="lazy" style="object-position:50% 40%"></span><span class="body"><span class="tag">Cosméticos · 60 g</span><span class="name">Creme para os Pés</span><span class="tl">Melhora visivelmente a textura da pele.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d52" data-cats="cosmeticos" data-kw="gel redutor deixa a pele mais firme e hidratada. corporal ajuda a reduzir a gordura localizada e o aspecto de casca de laranja da celulite. com o uso contínuo, a pele fica mais lisa e uniforme. arnica montana hedera helix centella asiatica algas cosméticos"><span class="media photo"><img src="img/52.webp" alt="Gel Redutor" loading="lazy" style="object-position:45% 45%"></span><span class="body"><span class="tag">Cosméticos · Corporal</span><span class="name">Gel Redutor</span><span class="tl">Deixa a pele mais firme e hidratada.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d53" data-cats="cosmeticos" data-kw="nano forty fortalecedor de unhas. 10 ml base fortalecedora com mix de nanopartículas de vitaminas a e e, queratina e arginina. ajuda a restabelecer a estrutura das unhas. vitamina a vitamina e queratina hidrolisada arginina óleo de melaleuca cosméticos"><span class="media photo"><img src="img/53.webp" alt="Nano Forty" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Cosméticos · 10 ml</span><span class="name">Nano Forty</span><span class="tl">Fortalecedor de unhas.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d54" data-cats="cosmeticos" data-kw="shampoo jaborandi jaborandi e alecrim. 250 ml indicado para prevenir e diminuir a queda de cabelo. o jaborandi estimula a circulação do couro cabeludo e auxilia no cuidado com caspa e seborreia. jaborandi alecrim cosméticos"><span class="media photo"><img src="img/54.webp" alt="Shampoo Jaborandi" loading="lazy" style="object-position:50% 45%"></span><span class="body"><span class="tag">Cosméticos · 250 ml</span><span class="name">Shampoo Jaborandi</span><span class="tl">Jaborandi e alecrim.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d55" data-cats="cosmeticos" data-kw="sabonete líquido golden limpeza e suavidade. 400 ml perfume suave, ideal para remover as impurezas sem ressecar a pele. cosméticos"><span class="media photo"><img src="img/55.webp" alt="Sabonete Líquido Golden" loading="lazy" style="object-position:50% 55%"></span><span class="body"><span class="tag">Cosméticos · 400 ml</span><span class="name">Sabonete Líquido Golden</span><span class="tl">Limpeza e suavidade.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d56" data-cats="cosmeticos" data-kw="sabonete gel esfoliante edição golden. 160 g remove células mortas e impurezas por esfoliação mecânica e, além de esfoliar, funciona como sabonete. cosméticos"><span class="media photo"><img src="img/56.webp" alt="Sabonete Gel Esfoliante" loading="lazy" style="object-position:50% 80%"></span><span class="body"><span class="tag">Cosméticos · 160 g</span><span class="name">Sabonete Gel Esfoliante</span><span class="tl">Edição Golden.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d57" data-cats="home" data-kw="difusor de aromas aromatizador de ambientes com varetas. varetas peça decorativa e funcional para casa, escritório ou espaço comercial. deixa o ambiente mais agradável e acolhedor. home"><span class="media photo"><img src="img/57.webp" alt="Difusor de Aromas" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Home · Varetas</span><span class="name">Difusor de Aromas</span><span class="tl">Aromatizador de ambientes com varetas.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d58" data-cats="home" data-kw="aromatizador spray home spray. 50 ml praticidade para aromatizar vários ambientes com o mesmo aroma. fica ainda melhor combinado com o difusor de varetas do mesmo perfume. fragrância sabedoria home"><span class="media photo"><img src="img/58.webp" alt="Aromatizador Spray" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">Home · 50 ml</span><span class="name">Aromatizador Spray</span><span class="tl">Home spray.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d59" data-cats="home" data-kw="velas aromáticas ambiente mais aconchegante e perfumado. cera vegetal blend de ceras vegetais com alto percentual de essência, sem parafina e sem corantes artificiais. para relaxar e sentir bem-estar. ceras vegetais essência home"><span class="media photo"><img src="img/59.webp" alt="Velas Aromáticas" loading="lazy" style="object-position:50% 70%"></span><span class="body"><span class="tag">Home · Cera vegetal</span><span class="name">Velas Aromáticas</span><span class="tl">Ambiente mais aconchegante e perfumado.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d60" data-cats="home" data-kw="sachês aromáticos essência da natureza. linha naturale · kit envelopes perfumados inspirados na natureza. o kit traz três sachês da mesma fragrância e um spray da própria essência para reavivar o aroma. home"><span class="media photo"><img src="img/60.webp" alt="Sachês Aromáticos" loading="lazy" style="object-position:50% 55%"></span><span class="body"><span class="tag">Home · Linha Naturale · kit</span><span class="name">Sachês Aromáticos</span><span class="tl">Essência da natureza.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+<button class="card" type="button" data-id="d61" data-cats="home" data-kw="essência concentrada aromatização eficiente e praticamente imediata. para difusor elétrico essência concentrada para difusores elétricos, em casa ou em espaços corporativos. cria uma identidade olfativa para cada ambiente. home"><span class="media photo"><img src="img/61.webp" alt="Essência Concentrada" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Home · Para difusor elétrico</span><span class="name">Essência Concentrada</span><span class="tl">Aromatização eficiente e praticamente imediata.</span><span class="preco"><em>Preço sob consulta</em></span></span></button>
+    </div>
+    <div class="vazio"><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou ativo, ou escolha outra categoria.</p></div>
     <div class="breve" id="em-breve">
       <figure><img src="img/62.webp" alt="Mulher aplicando creme facial Dehon" loading="lazy"></figure>
       <div class="txt">
@@ -235,29 +281,11 @@ body.sem .vazio{display:block}
       </div>
     </div>
   </div>
-</section>
-
-<section class="linha-sec" id="home">
-  <div class="wrap">
-    <div class="cab">
-      <div><p class="kick">Para respirar</p><h2><small>Dehon</small>Home</h2></div>
-      <div class="lado"><b>05 produtos</b><p>Aromas para a casa e para o trabalho: varetas, spray, velas, sachês e essências.</p></div>
-    </div>
-    <div class="grade">
-<button class="card" type="button" data-id="57" data-kw="difusor de aromas aromatizador de ambientes com varetas. varetas"><span class="media photo"><img src="img/57.webp" alt="Difusor de Aromas" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Varetas</span><span class="name">Difusor de Aromas</span><span class="tl">Aromatizador de ambientes com varetas.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="58" data-kw="aromatizador spray home spray. 50 ml fragrância sabedoria"><span class="media photo"><img src="img/58.webp" alt="Aromatizador Spray" loading="lazy" style="object-position:50% 50%"></span><span class="body"><span class="tag">50 ml</span><span class="name">Aromatizador Spray</span><span class="tl">Home spray.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="59" data-kw="velas aromáticas ambiente mais aconchegante e perfumado. cera vegetal ceras vegetais essência"><span class="media photo"><img src="img/59.webp" alt="Velas Aromáticas" loading="lazy" style="object-position:50% 70%"></span><span class="body"><span class="tag">Cera vegetal</span><span class="name">Velas Aromáticas</span><span class="tl">Ambiente mais aconchegante e perfumado.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="60" data-kw="sachês aromáticos essência da natureza. linha naturale · kit"><span class="media photo"><img src="img/60.webp" alt="Sachês Aromáticos" loading="lazy" style="object-position:50% 55%"></span><span class="body"><span class="tag">Linha Naturale · kit</span><span class="name">Sachês Aromáticos</span><span class="tl">Essência da natureza.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-<button class="card" type="button" data-id="61" data-kw="essência concentrada aromatização eficiente e praticamente imediata. para difusor elétrico"><span class="media photo"><img src="img/61.webp" alt="Essência Concentrada" loading="lazy" style="object-position:50% 60%"></span><span class="body"><span class="tag">Para difusor elétrico</span><span class="name">Essência Concentrada</span><span class="tl">Aromatização eficiente e praticamente imediata.</span><span class="more">Ver detalhes <i aria-hidden="true">→</i></span></span></button>
-    </div>
-  </div>
-</section>
-<div class="vazio wrap"><h3>Nenhum produto encontrado</h3><p>Tente outro nome ou ativo, ou limpe a busca para ver o catálogo inteiro.</p></div>
 </main>
 
 <style>
-.rodape{background:var(--verde);color:#fff;padding-block:clamp(48px,6vw,88px) 28px}
-.rodape h2{font-weight:900;font-size:clamp(48px,8vw,116px)}
+.rodape{background:var(--verde);color:#fff;padding-block:clamp(44px,6vw,88px) 28px}
+.rodape h2{font-weight:900;font-size:clamp(44px,8vw,116px)}
 .rodape h2 em{font-style:normal;color:var(--ouro)}
 .rodape .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.2)}
 .rodape h3{font:700 13px/1 var(--texto);letter-spacing:.2em;color:var(--folha);margin-bottom:10px}
@@ -270,16 +298,16 @@ body.sem .vazio{display:block}
     <p class="eyebrow">Produzindo saúde e bem-estar</p>
     <h2>Gostou de algum? <em>Fale com a gente.</em></h2>
     <div class="cta">
-      <a class="btn zap" href="https://wa.me/5591996075050?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Farm%C3%A1cia%20Dehon%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp (91) 99607-5050</a>
+      <a class="btn zap" href="https://wa.me/5591982505050?text=Ol%C3%A1!%20Vi%20o%20cat%C3%A1logo%20da%20Farm%C3%A1cia%20Dehon%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp (91) 98250-5050</a>
       <a class="btn linha" href="https://www.farmaciadehon.com.br/belem" target="_blank" rel="noopener">farmaciadehon.com.br</a>
     </div>
     <div class="cols">
       <div><h3>Onde estamos</h3><p>Av. Brás de Aguiar, 272<br>entre Tv. Benjamin Constant e Tv. Dr. Moraes<br>Nazaré, Belém, PA</p></div>
-      <div><h3>Fale conosco</h3><p>Telefone (91) 3348-4241<br>WhatsApp (91) 99607-5050<br>belem@farmaciadehon.com.br</p></div>
+      <div><h3>Fale conosco</h3><p>Telefone (91) 3348-4241<br>WhatsApp (91) 98250-5050<br>belem@farmaciadehon.com.br</p></div>
       <div><h3>Horário</h3><p>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 13h</p></div>
       <div><h3>Redes</h3><p>Instagram @dehonbelem<br>Facebook farmaciadehon.oficial<br>YouTube farmaciadehon</p></div>
     </div>
-    <p class="aviso">As informações deste catálogo são descritivas e não substituem a orientação de um profissional de saúde. Consulte a farmácia sobre preços, fragrâncias e disponibilidade.</p>
+    <p class="aviso">As informações deste catálogo são descritivas e não substituem a orientação de um profissional de saúde. Preços e disponibilidade podem mudar; confirme com a farmácia ao fazer o pedido.</p>
   </div>
 </footer>
 
@@ -289,25 +317,35 @@ dialog.ficha::backdrop{background:rgba(4,39,27,.72);backdrop-filter:blur(6px)}
 dialog.ficha[open]{animation:abre .45s cubic-bezier(.2,.9,.2,1) both}
 @keyframes abre{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
 .ficha .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-height:calc(100dvh - 24px)}
-.ficha .foto{position:relative;min-height:320px;background:#111714}
+.ficha .foto{position:relative;min-height:340px;background:var(--ftint,#e3ebe0);display:flex;align-items:center;justify-content:center;color:var(--ac)}
 .ficha .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha .foto.cut img{object-fit:contain;padding:12%;filter:drop-shadow(0 18px 14px rgba(0,0,0,.22))}
 .ficha .foto.jar{background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--glow) 60%,transparent),transparent 65%),#111714}
-.ficha .foto.jar img{object-fit:contain;padding:10%;animation:flutua 7s ease-in-out infinite}
-.ficha .txt{padding:clamp(22px,3.4vw,40px);overflow-y:auto}
+.ficha .foto.jar img{object-fit:contain;padding:10%}
+.ficha .txt{padding:clamp(20px,3.4vw,40px);overflow-y:auto}
 .ficha .tag{color:var(--ac)}
-.ficha h2{font-weight:900;font-size:clamp(40px,5vw,64px);margin:10px 0 8px}
-.ficha .tl{font-size:17px;font-weight:500;opacity:1;margin:0 0 14px;color:var(--ac)}
+.ficha h2{font-weight:900;font-size:clamp(36px,5vw,62px);margin:10px 0 8px;overflow-wrap:anywhere}
+.ficha .tl{font-size:17px;font-weight:500;opacity:1;margin:0 0 12px;color:var(--ac)}
+.ficha .preco{margin:0 0 14px;padding:0}
+.ficha .preco b{font-size:44px}
 .ficha p{margin:0 0 14px}
 .ficha h3{font:700 12px/1 var(--texto);letter-spacing:.2em;margin:20px 0 10px;opacity:.65}
 .ficha ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
 .ficha ul li{padding-left:22px;position:relative}
 .ficha ul li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--ac)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,#fff);border:1px solid color-mix(in srgb,var(--ac) 30%,#fff)}
-.ficha .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.chipsat{display:flex;flex-wrap:wrap;gap:7px}
+.chipsat span{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,#fff);border:1px solid color-mix(in srgb,var(--ac) 30%,#fff)}
+.ficha .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
 .ficha .zapnum{font-size:13px;opacity:.7}
-.fechar{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-size:22px;line-height:1;z-index:2}
-@media (max-width:720px){.ficha .in{grid-template-columns:1fr;overflow-y:auto}.ficha .foto{min-height:0;aspect-ratio:4/3}.ficha .txt{overflow:visible}}
+.fechar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;font-size:24px;line-height:1;z-index:3}
+/* celular: a ficha inteira rola (foto + texto), e o botão de fechar acompanha */
+@media (max-width:720px){
+  dialog.ficha{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:22px}
+  .ficha .in{display:block;max-height:none}
+  .ficha .foto{min-height:0;aspect-ratio:4/3}
+  .ficha .txt{overflow:visible;padding-bottom:28px}
+  .fechar{position:sticky;top:10px;display:block;margin:10px 10px -54px auto}
+}
 </style>
 <dialog class="ficha" id="ficha" aria-labelledby="f-nome">
   <button class="fechar" type="button" id="f-fechar" aria-label="Fechar">×</button>
@@ -317,63 +355,84 @@ dialog.ficha[open]{animation:abre .45s cubic-bezier(.2,.9,.2,1) both}
       <span class="tag" id="f-tag"></span>
       <h2 id="f-nome"></h2>
       <p class="tl" id="f-tl"></p>
+      <div class="preco" id="f-preco"></div>
       <p id="f-desc"></p>
       <div id="f-ben"><h3>Benefícios</h3><ul id="f-benl"></ul></div>
-      <div id="f-at"><h3>Ativos em destaque</h3><div class="chips" id="f-atl"></div></div>
+      <div id="f-at"><h3>Ativos em destaque</h3><div class="chipsat" id="f-atl"></div></div>
       <div id="f-uso"><h3>Como usar</h3><p id="f-usot"></p></div>
       <div class="acoes">
         <a class="btn zap" id="f-zap" target="_blank" rel="noopener">Tenho interesse</a>
-        <span class="zapnum">WhatsApp (91) 99607-5050</span>
+        <span class="zapnum">WhatsApp (91) 98250-5050</span>
       </div>
     </div>
   </div>
 </dialog>
 
 <script>
-const DADOS = {"44": {"l": "n", "n": "Shot Matinal", "t": "Comece o dia ativando o melhor de você.", "tag": "Pó · sabor laranja", "glow": "#ff7a1f", "d": "Blend concentrado para começar a manhã com mais defesa, vitalidade e equilíbrio. Reúne nutrientes ligados à imunidade, à energia e à proteção antioxidante.", "b": ["Mais disposição logo cedo", "Foco e vitalidade ao longo do dia", "Prático de incluir na rotina"], "a": ["Vitamina C 500 mg", "L-Glutamina 3.000 mg", "Coenzima Q10", "Curcumina", "Trans-Resveratrol", "Zinco", "Selênio", "Vitaminas A, D e E", "Cromo", "L-Cisteína", "Lisina"]}, "65": {"l": "n", "n": "Shot Noturno", "t": "Fórmula completa para o cuidado com o sono e o bem-estar.", "tag": "Pó · sabor maracujá · 350 g", "glow": "#7d6ff2", "d": "Suplemento noturno da linha Sleep Care: oito ativos em uma só fórmula para transformar o momento antes de dormir em um ritual de autocuidado.", "b": ["Oito ativos em uma única dose", "Pensado para a rotina da noite", "Parte do ritual Sleep Care"], "a": ["Magnésio bisglicinato", "Inositol", "L-Triptofano", "Melatonina", "Glicina", "Taurina", "Vitamina B6", "Vitamina B12"]}, "49": {"l": "n", "n": "EAA Prime", "t": "Mais performance hoje. Melhores resultados com constância.", "tag": "Pó · sabor laranja · 300 g", "glow": "#ff8f2e", "d": "Aminoácidos essenciais na forma livre, prontos para absorção, para apoiar a síntese proteica e a recuperação muscular de quem treina com regularidade.", "b": ["Apoia ganho e manutenção de massa muscular", "Contribui para força e resistência", "Ajuda na recuperação pós-treino", "Auxilia na redução da fadiga muscular"], "a": ["8 aminoácidos essenciais"]}, "45": {"l": "n", "n": "Ômega 3", "t": "Alta concentração de EPA e DHA.", "tag": "60 cápsulas", "glow": "#2fa56a", "d": "Óleo de peixe de alta pureza, livre de metais pesados, com alta concentração de EPA e DHA: menos cápsulas ao dia para cuidar de corpo e mente.", "b": ["Apoia a saúde do cérebro, do coração e do sistema nervoso", "Contribui para o controle dos triglicerídeos", "Auxilia na ação anti-inflamatória do organismo", "Sem açúcar, sem glúten e sem lactose"], "a": ["EPA 580 mg", "DHA 380 mg"]}, "46": {"l": "n", "n": "Hyaluronic Complex", "t": "Beleza que começa de dentro para fora.", "tag": "60 cápsulas · 500 mg", "glow": "#3fb9dc", "d": "Combinação de ativos para hidratação, firmeza e vitalidade da pele, com cuidado extra para os cabelos.", "b": ["Auxilia na hidratação profunda da pele", "Contribui para firmeza e aparência uniforme", "Ação antioxidante contra o envelhecimento precoce", "Cuida da pele e dos cabelos"], "a": ["Ácido hialurônico", "Coenzima Q10", "Biotina", "Colágeno hidrolisado"]}, "47": {"l": "n", "n": "Vit Hair", "t": "Força, crescimento e vitalidade para seus cabelos.", "tag": "60 cápsulas", "glow": "#ea8fab", "d": "Suplemento de vitaminas e minerais que fortalece os fios de dentro para fora. Cabelo, pele e unha em uma só fórmula.", "b": ["Apoia o crescimento saudável", "Fortalece raiz e fibra capilar", "Auxilia na redução da queda", "Fios mais fortes, volumosos e brilhantes"], "a": ["Biotina", "Zinco", "Vitamina E", "Ferro", "Cobre", "Complexo B", "Vitamina B6"]}, "48": {"l": "n", "n": "Vittamove", "t": "Mova-se com mais conforto. Viva com mais liberdade.", "tag": "60 cápsulas · 500 mg", "glow": "#ecc440", "d": "Nutrientes para articulações, músculos e ossos, para quem quer se manter ativo com mais conforto e mobilidade.", "b": ["Auxilia a saúde das articulações", "Contribui para mobilidade e flexibilidade", "Dá suporte a músculos e ossos", "Combina com uma rotina ativa"], "a": ["Vitamina D", "Vitamina K", "Colágeno tipo II"]}, "50": {"l": "c", "n": "Creme para as Mãos", "t": "Melhora visivelmente a textura das mãos.", "tag": "60 g", "pos": "50% 40%", "d": "Hidrata, aumenta a elasticidade da pele e deixa uma camada protetora invisível.", "b": ["Hidratação e elasticidade", "Camada protetora invisível"], "a": ["Manteiga de karité", "Semente de uva", "Óleo de girassol", "Extrato de aveia", "Silicone"]}, "51": {"l": "c", "n": "Creme para os Pés", "t": "Melhora visivelmente a textura da pele.", "tag": "60 g", "pos": "50% 40%", "d": "Hidrata as camadas mais profundas da pele e favorece a regeneração celular.", "b": ["Hidratação profunda", "Regeneração celular", "Textura visivelmente melhor"], "a": ["Ureia", "Vitamina E", "Ácido salicílico"]}, "52": {"l": "c", "n": "Gel Redutor", "t": "Deixa a pele mais firme e hidratada.", "tag": "Corporal", "pos": "45% 45%", "d": "Ajuda a reduzir a gordura localizada e o aspecto de casca de laranja da celulite. Com o uso contínuo, a pele fica mais lisa e uniforme.", "b": ["Pele mais firme e hidratada", "Aparência mais lisa e uniforme"], "a": ["Arnica montana", "Hedera helix", "Centella asiatica", "Algas"]}, "53": {"l": "c", "n": "Nano Forty", "t": "Fortalecedor de unhas.", "tag": "10 ml", "pos": "50% 50%", "d": "Base fortalecedora com mix de nanopartículas de vitaminas A e E, queratina e arginina. Ajuda a restabelecer a estrutura das unhas.", "b": ["Auxilia no crescimento das unhas", "Fortalece e restabelece a estrutura"], "a": ["Vitamina A", "Vitamina E", "Queratina hidrolisada", "Arginina", "Óleo de melaleuca"]}, "54": {"l": "c", "n": "Shampoo Jaborandi", "t": "Jaborandi e alecrim.", "tag": "250 ml", "pos": "50% 45%", "d": "Indicado para prevenir e diminuir a queda de cabelo. O jaborandi estimula a circulação do couro cabeludo e auxilia no cuidado com caspa e seborreia.", "b": ["Prevenção e diminuição da queda", "Estimula a circulação do couro cabeludo", "Cuidado com caspa e seborreia"], "a": ["Jaborandi", "Alecrim"]}, "55": {"l": "c", "n": "Sabonete Líquido Golden", "t": "Limpeza e suavidade.", "tag": "400 ml", "pos": "50% 55%", "d": "Perfume suave, ideal para remover as impurezas sem ressecar a pele.", "b": ["Limpa sem ressecar", "Perfume suave"], "a": []}, "56": {"l": "c", "n": "Sabonete Gel Esfoliante", "t": "Edição Golden.", "tag": "160 g", "pos": "50% 80%", "d": "Remove células mortas e impurezas por esfoliação mecânica e, além de esfoliar, funciona como sabonete.", "b": ["Esfoliação mecânica", "Esfolia e limpa em um só passo"], "a": []}, "57": {"l": "h", "n": "Difusor de Aromas", "t": "Aromatizador de ambientes com varetas.", "tag": "Varetas", "pos": "50% 60%", "d": "Peça decorativa e funcional para casa, escritório ou espaço comercial. Deixa o ambiente mais agradável e acolhedor.", "b": ["Decora e perfuma", "Fragrância contínua"], "a": []}, "58": {"l": "h", "n": "Aromatizador Spray", "t": "Home spray.", "tag": "50 ml", "pos": "50% 50%", "d": "Praticidade para aromatizar vários ambientes com o mesmo aroma. Fica ainda melhor combinado com o difusor de varetas do mesmo perfume.", "b": ["Vários ambientes, um só aroma", "Combina com o difusor de varetas"], "a": ["Fragrância Sabedoria"]}, "59": {"l": "h", "n": "Velas Aromáticas", "t": "Ambiente mais aconchegante e perfumado.", "tag": "Cera vegetal", "pos": "50% 70%", "d": "Blend de ceras vegetais com alto percentual de essência, sem parafina e sem corantes artificiais. Para relaxar e sentir bem-estar.", "b": ["Sem parafina", "Sem corantes artificiais", "Alto percentual de essência"], "a": ["Ceras vegetais", "Essência"]}, "60": {"l": "h", "n": "Sachês Aromáticos", "t": "Essência da natureza.", "tag": "Linha Naturale · kit", "pos": "50% 55%", "d": "Envelopes perfumados inspirados na natureza. O kit traz três sachês da mesma fragrância e um spray da própria essência para reavivar o aroma.", "b": ["Kit com 3 sachês + spray", "Prolonga a experiência olfativa"], "a": [], "u": "Borrife o spray no envelope quando o aroma estiver mais suave."}, "61": {"l": "h", "n": "Essência Concentrada", "t": "Aromatização eficiente e praticamente imediata.", "tag": "Para difusor elétrico", "pos": "50% 60%", "d": "Essência concentrada para difusores elétricos, em casa ou em espaços corporativos. Cria uma identidade olfativa para cada ambiente.", "b": ["Aroma em poucos instantes", "Identidade olfativa do espaço"], "a": [], "u": "Adicione de 10 a 20 gotas, ou o suficiente para preencher o fundo do difusor."}};
-const COR = {n:'#e0620b', c:'#8f2f45', h:'#8a6417'};
-const LINHA = {n:'Dehon Nutrition', c:'Dehon Cosméticos', h:'Dehon Home'};
+const DADOS = {"s-booster": {"img": "booster", "cats": ["beleza"], "n": "Booster Hidratante Ritual", "t": "FPS 30 para uso diurno", "price": "R$ 79,00", "d": "Frescor, maciez e vitalidade imediata. A pele desperta com toque aveludado e luminoso, ideal para começar o dia com energia e proteção.", "k": "cut", "pos": "50% 50%"}, "s-clareador": {"img": "clareador", "cats": ["beleza"], "n": "Creme Clareador Ritual", "t": "Para uso noturno", "price": "R$ 109,00", "d": "Conforto e restauração. Durante o sono, a pele se renova, despertando mais luminosa, uniforme e com aparência descansada.", "k": "cut", "pos": "50% 50%"}, "s-olhosritual": {"img": "olhosritual", "cats": ["beleza"], "n": "Sérum para Olhos Ritual", "price": "R$ 69,00", "d": "Olhar rejuvenescido, com frescor e suavidade. Reduz sinais de cansaço e traz um toque de luminosidade natural.", "k": "cut", "pos": "50% 50%"}, "s-kitritual": {"img": "kitritual", "cats": ["beleza"], "n": "Kit Linha Ritual", "price": "R$ 249,00", "d": "Rejuvenescimento global em 3 passos (Booster, Clareador, Sérum Olhos). Cuidado refinado com tecnologia avançada para pele madura: hidratação profunda, luminosidade e combate ao estresse diário.", "k": "photo", "pos": "50% 40%"}, "s-sabonetelumina": {"img": "sabonetelumina", "cats": ["beleza"], "n": "Sabonete Calmante Lumina", "price": "R$ 59,00", "d": "Limpeza delicada e refrescante, sem repuxar. A pele fica macia, purificada e com brilho saudável.", "k": "cut", "pos": "50% 50%"}, "s-lifting": {"img": "lifting", "cats": ["beleza"], "n": "Creme Lifting Lumina", "t": "FPS 30 · resultado imediato", "price": "R$ 199,00", "d": "Pele instantaneamente mais firme, com toque aveludado e aparência rejuvenescida.", "k": "cut", "pos": "50% 50%"}, "s-olhoslumina": {"img": "olhoslumina", "cats": ["beleza"], "n": "Sérum para Olhos Lumina", "price": "R$ 149,00", "d": "Olhar revitalizado e descansado, com toque sedoso e luminosidade natural.", "k": "cut", "pos": "50% 50%"}, "s-kitlumina": {"img": "kitlumina", "cats": ["beleza"], "n": "Kit Linha Lumina", "price": "R$ 399,00", "d": "Brilho, viço e lifting imediato em 3 passos (Sabonete, Creme Lifting Imediato, Sérum para Olhos). Fórmula com BTX-C, PDRN e Bakuchiol para firmeza instantânea e luminosidade total.", "k": "photo", "pos": "50% 40%"}, "s-hairglow": {"img": "hairglow", "cats": ["beleza"], "n": "Hair Glow", "tag": "60 cápsulas", "price": "R$ 99,00", "d": "Beleza que vem de dentro: força, brilho e vitalidade para cabelos, pele e unhas, com ação antioxidante e antienvelhecimento.", "k": "cut", "pos": "50% 50%"}, "s-lipgloss": {"img": "lipgloss", "cats": ["beleza", "mulher"], "n": "Lip Gloss", "t": "Com ácido hialurônico", "tag": "5 mL", "price": "R$ 50,00", "old": "R$ 80,00", "d": "O lip gloss com ácido hialurônico é o mais escolhido para quem deseja lábios hidratados, volumosos e brilhantes.", "k": "cut", "pos": "50% 50%"}, "s-minoxidil": {"img": "minoxidil", "cats": ["beleza"], "n": "Minoxidil 5%", "t": "Revitalizante capilar", "tag": "30 mL", "price": "R$ 70,00", "old": "R$ 150,00", "d": "Solução para revitalizar o cabelo e promover o crescimento capilar, com fórmula enriquecida com ativos exclusivos.", "k": "cut", "pos": "50% 50%"}, "s-verisol": {"img": "verisol", "cats": ["beleza"], "n": "Verisol 2,5 g", "t": "Sachê", "tag": "30 sachês", "price": "R$ 180,00", "d": "Combinação que contribui para a produção de colágeno e elastina, ajuda na prevenção do envelhecimento precoce e auxilia no aumento da hidratação da pele.", "k": "photo", "pos": "50% 50%"}, "s-cistub": {"img": "cistub", "cats": ["desempenho"], "n": "Cistub 200 mg", "tag": "60 doses", "price": "R$ 229,00", "d": "Cistub® é um fitoativo da Cistanche tubulosa, o “Ginseng do Deserto”, padronizado em cistanosides. Apoia energia, vigor e libido de forma natural.", "k": "cut", "pos": "50% 50%"}, "s-peptistrong": {"img": "peptistrong", "cats": ["desempenho"], "n": "Peptistrong 2,4 g", "tag": "30 sachês", "price": "R$ 330,00", "d": "Peptídeo vegetal de alta performance que ajuda a proteger e recuperar a massa muscular, melhora força e mobilidade e acelera a recuperação após esforço ou imobilização.", "k": "cut", "pos": "50% 50%"}, "s-creashot": {"img": "creashot", "cats": ["desempenho"], "n": "Creashot Pink Lemonade", "tag": "Shot de 10 mL", "price": "R$ 199,00", "d": "Uma nova forma de tomar sua creatina. 100% monohidratada e prática, ideal para otimizar a performance com absorção rápida e eficaz.", "k": "photo", "pos": "50% 60%"}, "s-moroshot": {"img": "moroshot", "cats": ["desempenho"], "n": "Moroshot", "t": "Shot com Morosil e associados", "tag": "Shot de 10 mL", "price": "R$ 179,00", "d": "Energia extra para seu dia a dia, cuidado com o corpo, saúde da pele e melhora na performance muscular.", "k": "photo", "pos": "50% 50%"}, "s-combomoro": {"img": "combomoro", "cats": ["desempenho"], "n": "Combo Moroshot + Creashot", "price": "R$ 339,00", "d": "Moroshot e Creashot juntos em um só combo.", "k": "photo", "pos": "50% 30%"}, "s-gummytina": {"img": "gummytina", "cats": ["desempenho"], "n": "Gummytina", "t": "Creatina em goma · 3 g por porção", "price": "R$ 161,00", "d": "Elevando treinos com sabor e energia, impulsionando desempenho físico e metas fitness.", "k": "photo", "pos": "50% 50%"}, "s-pretreino": {"img": "pretreino", "cats": ["desempenho"], "n": "Pré-Treino Natural", "t": "Beterraba + associados", "tag": "30 unidades", "price": "R$ 129,00", "old": "R$ 159,00", "d": "Cinco nutracêuticos que potencializam os treinos: mais resistência muscular, energia física e concentração durante o exercício.", "k": "cut", "pos": "50% 50%"}, "s-kitgummy": {"img": "kitgummy", "cats": ["desempenho"], "n": "Kit Gummytina + Pré-Treino", "t": "Potencializador de treino", "tag": "60 unidades", "price": "R$ 260,00", "d": "A creatina em goma e o shot pré-treino juntos para melhorar a rotina e os resultados dos seus treinos.", "k": "cut", "pos": "50% 50%"}, "s-besties": {"img": "besties", "cats": ["desempenho"], "n": "Combo das Besties", "price": "R$ 814,90", "d": "Combo completo com drenagem, energia, força muscular e cuidado da pele. Drenow 5, Cistub, Peptistrong e Moroshot juntos para mais leveza, vitalidade e performance no dia a dia.", "k": "photo", "pos": "50% 50%"}, "s-drenow": {"img": "drenow", "cats": ["emagrecimento"], "n": "Drenow 5", "tag": "60 cápsulas", "price": "R$ 339,00", "d": "Diurético natural formulado com apenas 5 ingredientes essenciais que atuam juntos para reduzir a retenção de líquidos, aliviar o inchaço e trazer maior sensação de leveza ao corpo.", "k": "cut", "pos": "50% 50%"}, "s-ultrafit": {"img": "ultrafit", "cats": ["emagrecimento"], "n": "UltraFit", "tag": "60 cápsulas", "price": "R$ 129,00", "d": "Metabolismo acelerado, saciedade prolongada e energia diária para um emagrecimento mais leve, natural e eficaz.", "k": "cut", "pos": "50% 50%"}, "s-boanoitez": {"img": "boanoitez", "cats": ["saude"], "n": "Boa NoiteZ", "tag": "60 cápsulas", "price": "R$ 69,00", "d": "Disse “boa noite”… e pronto, já deu aquele ZZZ. Relaxamento natural, sono profundo e equilíbrio do ciclo biológico para despertar leve e focado.", "k": "none", "pos": "50% 50%"}, "s-hepadetox": {"img": "hepadetox", "cats": ["saude"], "n": "HepaDetox", "tag": "60 cápsulas", "price": "R$ 79,00", "d": "Desintoxicação profunda e suporte digestivo diário, com ação antioxidante que renova o metabolismo e fortalece a imunidade.", "k": "none", "pos": "50% 50%"}, "s-lipeshot": {"img": "lipeshot", "cats": ["saude"], "n": "Lipeshot", "tag": "Shot de 10 mL", "price": "R$ 179,00", "d": "Reduz inflamação, inchaço e melhora a circulação. Um shot diário que ajuda no fluxo linfático e no aspecto da pele, com praticidade e alta eficácia.", "k": "photo", "pos": "50% 25%"}, "s-lipocare": {"img": "lipocare", "cats": ["saude"], "n": "LipoCare", "tag": "60 cápsulas", "price": "R$ 129,00", "d": "Alívio diário para o lipedema: menos inflamação, menos dor e maior conforto, com suporte antioxidante e proteção do tecido adiposo.", "k": "cut", "pos": "50% 50%"}, "s-power": {"img": "power", "cats": ["mulher"], "n": "Power Proteico", "tag": "30 unidades", "price": "R$ 599,00", "d": "Sachê proteico com Peptistrong, Clonapure e whey sabor cappuccino. Praticidade e suporte muscular para a rotina diária.", "k": "cut", "pos": "50% 50%"}, "s-kitverao": {"img": "kitverao", "cats": ["verao"], "n": "Kit Verão Dehon", "t": "Acelerador de bronzeado", "price": "R$ 149,00", "old": "R$ 169,00", "d": "Acelerador de bronzeado, fotoprotetor oral e fotoprotetor facial vegano. Bronzeado radiante e proteção completa para dias ensolarados.", "k": "photo", "pos": "50% 60%"}, "d44": {"k": "jar", "n": "Shot Matinal", "t": "Comece o dia ativando o melhor de você.", "tag": "Pó · sabor laranja", "glow": "#ff7a1f", "d": "Blend concentrado para começar a manhã com mais defesa, vitalidade e equilíbrio. Reúne nutrientes ligados à imunidade, à energia e à proteção antioxidante.", "b": ["Mais disposição logo cedo", "Foco e vitalidade ao longo do dia", "Prático de incluir na rotina"], "a": ["Vitamina C 500 mg", "L-Glutamina 3.000 mg", "Coenzima Q10", "Curcumina", "Trans-Resveratrol", "Zinco", "Selênio", "Vitaminas A, D e E", "Cromo", "L-Cisteína", "Lisina"], "cats": ["nutrition"], "img": "44"}, "d65": {"k": "jar", "n": "Shot Noturno", "t": "Fórmula completa para o cuidado com o sono e o bem-estar.", "tag": "Pó · sabor maracujá · 350 g", "glow": "#7d6ff2", "d": "Suplemento noturno da linha Sleep Care: oito ativos em uma só fórmula para transformar o momento antes de dormir em um ritual de autocuidado.", "b": ["Oito ativos em uma única dose", "Pensado para a rotina da noite", "Parte do ritual Sleep Care"], "a": ["Magnésio bisglicinato", "Inositol", "L-Triptofano", "Melatonina", "Glicina", "Taurina", "Vitamina B6", "Vitamina B12"], "cats": ["nutrition"], "img": "65"}, "d49": {"k": "jar", "n": "EAA Prime", "t": "Mais performance hoje. Melhores resultados com constância.", "tag": "Pó · sabor laranja · 300 g", "glow": "#ff8f2e", "d": "Aminoácidos essenciais na forma livre, prontos para absorção, para apoiar a síntese proteica e a recuperação muscular de quem treina com regularidade.", "b": ["Apoia ganho e manutenção de massa muscular", "Contribui para força e resistência", "Ajuda na recuperação pós-treino", "Auxilia na redução da fadiga muscular"], "a": ["8 aminoácidos essenciais"], "cats": ["nutrition"], "img": "49"}, "d45": {"k": "jar", "n": "Ômega 3", "t": "Alta concentração de EPA e DHA.", "tag": "60 cápsulas", "glow": "#2fa56a", "d": "Óleo de peixe de alta pureza, livre de metais pesados, com alta concentração de EPA e DHA: menos cápsulas ao dia para cuidar de corpo e mente.", "b": ["Apoia a saúde do cérebro, do coração e do sistema nervoso", "Contribui para o controle dos triglicerídeos", "Auxilia na ação anti-inflamatória do organismo", "Sem açúcar, sem glúten e sem lactose"], "a": ["EPA 580 mg", "DHA 380 mg"], "cats": ["nutrition"], "img": "45"}, "d46": {"k": "jar", "n": "Hyaluronic Complex", "t": "Beleza que começa de dentro para fora.", "tag": "60 cápsulas · 500 mg", "glow": "#3fb9dc", "d": "Combinação de ativos para hidratação, firmeza e vitalidade da pele, com cuidado extra para os cabelos.", "b": ["Auxilia na hidratação profunda da pele", "Contribui para firmeza e aparência uniforme", "Ação antioxidante contra o envelhecimento precoce", "Cuida da pele e dos cabelos"], "a": ["Ácido hialurônico", "Coenzima Q10", "Biotina", "Colágeno hidrolisado"], "cats": ["nutrition"], "img": "46"}, "d47": {"k": "jar", "n": "Vit Hair", "t": "Força, crescimento e vitalidade para seus cabelos.", "tag": "60 cápsulas", "glow": "#ea8fab", "d": "Suplemento de vitaminas e minerais que fortalece os fios de dentro para fora. Cabelo, pele e unha em uma só fórmula.", "b": ["Apoia o crescimento saudável", "Fortalece raiz e fibra capilar", "Auxilia na redução da queda", "Fios mais fortes, volumosos e brilhantes"], "a": ["Biotina", "Zinco", "Vitamina E", "Ferro", "Cobre", "Complexo B", "Vitamina B6"], "cats": ["nutrition"], "img": "47"}, "d48": {"k": "jar", "n": "Vittamove", "t": "Mova-se com mais conforto. Viva com mais liberdade.", "tag": "60 cápsulas · 500 mg", "glow": "#ecc440", "d": "Nutrientes para articulações, músculos e ossos, para quem quer se manter ativo com mais conforto e mobilidade.", "b": ["Auxilia a saúde das articulações", "Contribui para mobilidade e flexibilidade", "Dá suporte a músculos e ossos", "Combina com uma rotina ativa"], "a": ["Vitamina D", "Vitamina K", "Colágeno tipo II"], "cats": ["nutrition"], "img": "48"}, "d50": {"n": "Creme para as Mãos", "t": "Melhora visivelmente a textura das mãos.", "tag": "60 g", "pos": "50% 40%", "d": "Hidrata, aumenta a elasticidade da pele e deixa uma camada protetora invisível.", "b": ["Hidratação e elasticidade", "Camada protetora invisível"], "a": ["Manteiga de karité", "Semente de uva", "Óleo de girassol", "Extrato de aveia", "Silicone"], "cats": ["cosmeticos"], "k": "photo", "img": "50"}, "d51": {"n": "Creme para os Pés", "t": "Melhora visivelmente a textura da pele.", "tag": "60 g", "pos": "50% 40%", "d": "Hidrata as camadas mais profundas da pele e favorece a regeneração celular.", "b": ["Hidratação profunda", "Regeneração celular", "Textura visivelmente melhor"], "a": ["Ureia", "Vitamina E", "Ácido salicílico"], "cats": ["cosmeticos"], "k": "photo", "img": "51"}, "d52": {"n": "Gel Redutor", "t": "Deixa a pele mais firme e hidratada.", "tag": "Corporal", "pos": "45% 45%", "d": "Ajuda a reduzir a gordura localizada e o aspecto de casca de laranja da celulite. Com o uso contínuo, a pele fica mais lisa e uniforme.", "b": ["Pele mais firme e hidratada", "Aparência mais lisa e uniforme"], "a": ["Arnica montana", "Hedera helix", "Centella asiatica", "Algas"], "cats": ["cosmeticos"], "k": "photo", "img": "52"}, "d53": {"n": "Nano Forty", "t": "Fortalecedor de unhas.", "tag": "10 ml", "pos": "50% 50%", "d": "Base fortalecedora com mix de nanopartículas de vitaminas A e E, queratina e arginina. Ajuda a restabelecer a estrutura das unhas.", "b": ["Auxilia no crescimento das unhas", "Fortalece e restabelece a estrutura"], "a": ["Vitamina A", "Vitamina E", "Queratina hidrolisada", "Arginina", "Óleo de melaleuca"], "cats": ["cosmeticos"], "k": "photo", "img": "53"}, "d54": {"n": "Shampoo Jaborandi", "t": "Jaborandi e alecrim.", "tag": "250 ml", "pos": "50% 45%", "d": "Indicado para prevenir e diminuir a queda de cabelo. O jaborandi estimula a circulação do couro cabeludo e auxilia no cuidado com caspa e seborreia.", "b": ["Prevenção e diminuição da queda", "Estimula a circulação do couro cabeludo", "Cuidado com caspa e seborreia"], "a": ["Jaborandi", "Alecrim"], "cats": ["cosmeticos"], "k": "photo", "img": "54"}, "d55": {"n": "Sabonete Líquido Golden", "t": "Limpeza e suavidade.", "tag": "400 ml", "pos": "50% 55%", "d": "Perfume suave, ideal para remover as impurezas sem ressecar a pele.", "b": ["Limpa sem ressecar", "Perfume suave"], "cats": ["cosmeticos"], "k": "photo", "img": "55"}, "d56": {"n": "Sabonete Gel Esfoliante", "t": "Edição Golden.", "tag": "160 g", "pos": "50% 80%", "d": "Remove células mortas e impurezas por esfoliação mecânica e, além de esfoliar, funciona como sabonete.", "b": ["Esfoliação mecânica", "Esfolia e limpa em um só passo"], "cats": ["cosmeticos"], "k": "photo", "img": "56"}, "d57": {"n": "Difusor de Aromas", "t": "Aromatizador de ambientes com varetas.", "tag": "Varetas", "pos": "50% 60%", "d": "Peça decorativa e funcional para casa, escritório ou espaço comercial. Deixa o ambiente mais agradável e acolhedor.", "b": ["Decora e perfuma", "Fragrância contínua"], "cats": ["home"], "k": "photo", "img": "57"}, "d58": {"n": "Aromatizador Spray", "t": "Home spray.", "tag": "50 ml", "pos": "50% 50%", "d": "Praticidade para aromatizar vários ambientes com o mesmo aroma. Fica ainda melhor combinado com o difusor de varetas do mesmo perfume.", "b": ["Vários ambientes, um só aroma", "Combina com o difusor de varetas"], "a": ["Fragrância Sabedoria"], "cats": ["home"], "k": "photo", "img": "58"}, "d59": {"n": "Velas Aromáticas", "t": "Ambiente mais aconchegante e perfumado.", "tag": "Cera vegetal", "pos": "50% 70%", "d": "Blend de ceras vegetais com alto percentual de essência, sem parafina e sem corantes artificiais. Para relaxar e sentir bem-estar.", "b": ["Sem parafina", "Sem corantes artificiais", "Alto percentual de essência"], "a": ["Ceras vegetais", "Essência"], "cats": ["home"], "k": "photo", "img": "59"}, "d60": {"n": "Sachês Aromáticos", "t": "Essência da natureza.", "tag": "Linha Naturale · kit", "pos": "50% 55%", "d": "Envelopes perfumados inspirados na natureza. O kit traz três sachês da mesma fragrância e um spray da própria essência para reavivar o aroma.", "b": ["Kit com 3 sachês + spray", "Prolonga a experiência olfativa"], "u": "Borrife o spray no envelope quando o aroma estiver mais suave.", "cats": ["home"], "k": "photo", "img": "60"}, "d61": {"n": "Essência Concentrada", "t": "Aromatização eficiente e praticamente imediata.", "tag": "Para difusor elétrico", "pos": "50% 60%", "d": "Essência concentrada para difusores elétricos, em casa ou em espaços corporativos. Cria uma identidade olfativa para cada ambiente.", "b": ["Aroma em poucos instantes", "Identidade olfativa do espaço"], "u": "Adicione de 10 a 20 gotas, ou o suficiente para preencher o fundo do difusor.", "cats": ["home"], "k": "photo", "img": "61"}};
+const CATS = {"todos": {"n": "Todos", "d": "Tudo o que a Dehon tem pronto para você.", "c": 48}, "beleza": {"n": "Beleza", "d": "Linhas Ritual e Lumina, cuidados com cabelo, lábios e colágeno.", "c": 12}, "desempenho": {"n": "Desempenho Físico", "d": "Creatina, shots, pré-treino e suporte muscular.", "c": 9}, "emagrecimento": {"n": "Emagrecimento", "d": "Leveza, saciedade e menos retenção.", "c": 2}, "saude": {"n": "Saúde", "d": "Sono, detox, circulação e conforto no dia a dia.", "c": 4}, "mulher": {"n": "Mulher", "d": "Escolhas pensadas para a rotina feminina.", "c": 2}, "verao": {"n": "Verão", "d": "Bronzeado e proteção para os dias de sol.", "c": 1}, "nutrition": {"n": "Nutrition", "d": "Suplementos Dehon Nutrition em pó e em cápsulas.", "c": 7}, "cosmeticos": {"n": "Cosméticos", "d": "Cuidado diário para mãos, pés, corpo, unhas e cabelos.", "c": 7}, "home": {"n": "Home", "d": "Aromas para a casa e para o trabalho.", "c": 5}};
+// cor de destaque e fundo da foto na ficha (sempre sobre branco)
+const COR = {beleza:['#8f2f45','#f0d3c9'], desempenho:['#d85c06','#232c27'], emagrecimento:['#3a7a1c','#d2e5c6'], saude:['#17708a','#c9e2e8'],
+  mulher:['#ad2a70','#efc9dc'], verao:['#b35900','#f8d8a0'], nutrition:['#1f7a48','#111714'], cosmeticos:['#9a4a2c','#ead2c1'], home:['#8a6417','#e0d2b6']};
 const $ = id => document.getElementById(id);
-const ficha = $('ficha');
+const ficha = $('ficha'), cat = $('catalogo'), grade = $('grade');
+const cards = [...grade.querySelectorAll('.card')];
+const el = (tag, txt) => Object.assign(document.createElement(tag), {textContent: txt});
 
 function abrir(id){
   const p = DADOS[id]; if(!p) return;
-  ficha.style.setProperty('--ac', COR[p.l]);
-  const foto = $('f-foto');
-  foto.className = 'foto' + (p.l === 'n' ? ' jar' : '');
+  const c = p.cats[0], [ac, tint] = COR[c];
+  ficha.style.setProperty('--ac', ac); ficha.style.setProperty('--ftint', tint);
+  const foto = $('f-foto'), img = $('f-img');
+  foto.className = 'foto ' + (p.k === 'jar' ? 'jar' : p.k === 'photo' ? '' : 'cut');
   foto.style.setProperty('--glow', p.glow || 'transparent');
-  const img = $('f-img'); img.src = 'img/' + id + '.webp'; img.alt = p.n; img.style.objectPosition = p.pos || '50% 50%';
-  $('f-tag').textContent = LINHA[p.l] + ' · ' + p.tag;
+  img.hidden = p.k === 'none';
+  if (p.k !== 'none') { img.src = 'img/' + p.img + '.webp'; img.alt = p.n; img.style.objectPosition = p.pos || '50% 50%'; }
+  $('f-tag').textContent = [p.cats.map(k => CATS[k].n).join(' · '), p.tag].filter(Boolean).join(' · ');
   $('f-nome').textContent = p.n;
-  $('f-tl').textContent = p.t;
+  $('f-tl').textContent = p.t || ''; $('f-tl').hidden = !p.t;
+  const pr = $('f-preco'); pr.replaceChildren();
+  if (p.price) { if (p.old) pr.append(el('s', p.old)); pr.append(el('b', p.price)); } else pr.append(el('em', 'Preço sob consulta'));
   $('f-desc').textContent = p.d;
-  $('f-ben').hidden = !p.b.length;
-  $('f-benl').replaceChildren(...p.b.map(t => Object.assign(document.createElement('li'), {textContent: t})));
-  $('f-at').hidden = !p.a.length;
-  $('f-atl').replaceChildren(...p.a.map(t => Object.assign(document.createElement('span'), {textContent: t})));
+  const b = p.b || [], a = p.a || [];
+  $('f-ben').hidden = !b.length; $('f-benl').replaceChildren(...b.map(t => el('li', t)));
+  $('f-at').hidden = !a.length; $('f-atl').replaceChildren(...a.map(t => el('span', t)));
   $('f-uso').hidden = !p.u; $('f-usot').textContent = p.u || '';
-  $('f-zap').href = 'https://wa.me/5591996075050?text=' + encodeURIComponent('Olá! Tenho interesse no produto ' + p.n + ' (' + LINHA[p.l] + ') do catálogo da Farmácia Dehon.');
-  ficha.showModal();
+  $('f-zap').href = 'https://wa.me/5591982505050?text=' + encodeURIComponent('Olá! Tenho interesse no produto ' + p.n + (p.price ? ' (' + p.price + ')' : '') + ' do catálogo da Farmácia Dehon.');
+  ficha.showModal(); ficha.scrollTop = 0;
 }
-document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => abrir(c.dataset.id)));
+cards.forEach(c => c.addEventListener('click', () => abrir(c.dataset.id)));
 $('f-fechar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 
-// Busca: filtra por nome, descrição curta e ativos
+// Filtro: categoria + busca por nome, descrição e ativos
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-$('busca').addEventListener('input', e => {
-  const q = norm(e.target.value.trim()); let total = 0;
-  document.querySelectorAll('.linha-sec').forEach(sec => {
-    let n = 0;
-    sec.querySelectorAll('.card').forEach(c => { const ok = !q || norm(c.dataset.kw).includes(q); c.hidden = !ok; if (ok) n++; });
-    sec.hidden = n === 0; total += n;
+let atual = 'todos';
+function filtrar(animar){
+  const q = norm($('busca').value.trim()); let n = 0;
+  cards.forEach(c => {
+    const ok = (atual === 'todos' || c.dataset.cats.split(' ').includes(atual)) && (!q || norm(c.dataset.kw).includes(q));
+    c.hidden = !ok; if (ok) n++;
   });
-  document.body.classList.toggle('sem', total === 0);
-});
+  cat.classList.toggle('sem', n === 0);
+  $('c-qtd').textContent = n + (n === 1 ? ' produto' : ' produtos');
+  if (animar && grade.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+    grade.animate([{opacity: 0, transform: 'translateY(18px)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'});
+}
+function escolher(k, rolar){
+  atual = k; cat.dataset.cat = k;
+  document.querySelectorAll('.chip').forEach(b => { const on = b.dataset.cat === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'}); });
+  const h = $('c-nome'); h.textContent = CATS[k].n; h.classList.remove('troca'); void h.offsetWidth; h.classList.add('troca');
+  $('c-desc').textContent = CATS[k].d;
+  filtrar(true);
+  if (rolar && cat.getBoundingClientRect().top < 0) cat.scrollIntoView();
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) escolher(b.dataset.cat, true); });
+$('busca').addEventListener('input', () => { filtrar(false); if (cat.getBoundingClientRect().top > innerHeight * .6) cat.scrollIntoView(); });
 
-// Inclinação 3D dos cards ao passar o mouse
+// Inclinação 3D dos cards e potes do hero acompanhando o ponteiro (só com mouse)
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-  document.querySelectorAll('.card').forEach(c => {
+  cards.forEach(c => {
     c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect();
       c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg');
@@ -381,20 +440,11 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
     });
     c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
   });
-  // Potes do hero acompanham o ponteiro
   const palco = document.querySelector('.palco');
   document.querySelector('.hero').addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    palco.style.transform = `translate(${x * -18}px, ${y * -14}px)`;
+    palco.style.transform = `translate(${(e.clientX / innerWidth - .5) * -18}px, ${(e.clientY / innerHeight - .5) * -14}px)`;
   });
 }
-
-// Marca no menu a linha que está na tela
-const links = [...document.querySelectorAll('#menu a')];
-const obs = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-}), {rootMargin: '-45% 0px -50% 0px'});
-['nutrition', 'cosmeticos', 'home', 'contato'].forEach(id => obs.observe($(id)));
 </script>
 </body>
 </html>
