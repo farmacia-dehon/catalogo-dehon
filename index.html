@@ -190,6 +190,9 @@ button{font:inherit;color:inherit}
   .card{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
   @keyframes entra{from{opacity:0;translate:0 40px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
 }
+body.buscando .hero,body.buscando .fita,body.buscando .breve{display:none}
+body.buscando .cab{padding-block:18px 14px}
+body.buscando .cab h2{font-size:clamp(36px,5vw,64px)}
 .vazio{display:none;padding:50px 0;text-align:center}
 .vazio h3{font-size:40px;font-weight:900}
 #catalogo.sem .vazio{display:block}
@@ -561,6 +564,7 @@ function filtrar(animar){
     grade.animate([{opacity: 0, transform: 'translateY(18px)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'});
 }
 function escolher(k, rolar){
+  if ($('busca').value) { $('busca').value = ''; document.body.classList.remove('buscando'); }
   atual = k; cat.dataset.cat = k;
   document.querySelectorAll('.chip').forEach(b => { const on = b.dataset.cat === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'}); });
   const h = $('c-nome'); h.textContent = CATS[k].n; h.classList.remove('troca'); void h.offsetWidth; h.classList.add('troca');
@@ -569,7 +573,16 @@ function escolher(k, rolar){
   if (rolar && cat.getBoundingClientRect().top < 0) cat.scrollIntoView();
 }
 $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) escolher(b.dataset.cat, true); });
-$('busca').addEventListener('input', () => { filtrar(false); if (cat.getBoundingClientRect().top > innerHeight * .6) cat.scrollIntoView(); });
+// Busca: procura em todas as categorias e mostra o resultado logo abaixo do topo (a abertura some enquanto há texto)
+$('busca').addEventListener('input', () => {
+  const q = $('busca').value.trim(), buscando = !!q;
+  if (buscando && atual !== 'todos') { atual = 'todos'; cat.dataset.cat = 'todos'; document.querySelectorAll('.chip').forEach(b => { const on = b.dataset.cat === 'todos'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+  document.body.classList.toggle('buscando', buscando);
+  $('c-nome').textContent = buscando ? 'Busca' : CATS[atual].n;
+  $('c-desc').textContent = buscando ? 'Resultados para “' + q + '”' : CATS[atual].d;
+  filtrar(false);
+  if (buscando) scrollTo({top: 0, behavior: 'instant'});
+});
 
 // Inclinação 3D dos cards e potes do hero acompanhando o ponteiro (só com mouse)
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
